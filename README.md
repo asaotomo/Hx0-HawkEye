@@ -91,7 +91,11 @@
 
 ![语音输入和回复朗读设置](https://cdn.jsdelivr.net/gh/asaotomo/Hx0-HawkEye@7cc2731ebe5997f2676340ba7316dd83dec6159b/v1.0.8/screenshots/v1.0.8/model-voice-settings.png)
 
-![网页中的真实任务完成气泡](https://cdn.jsdelivr.net/gh/asaotomo/Hx0-HawkEye@7cc2731ebe5997f2676340ba7316dd83dec6159b/v1.0.8/screenshots/v1.0.8/task-bubble.png)
+<p align="center">
+  <a href="https://cdn.jsdelivr.net/gh/asaotomo/Hx0-HawkEye@7cc2731ebe5997f2676340ba7316dd83dec6159b/v1.0.8/screenshots/v1.0.8/task-bubble.png">
+    <img src="https://cdn.jsdelivr.net/gh/asaotomo/Hx0-HawkEye@7cc2731ebe5997f2676340ba7316dd83dec6159b/v1.0.8/screenshots/v1.0.8/task-bubble.png" alt="网页中的真实任务完成气泡">
+  </a>
+</p>
 
 </details>
 

@@ -94,7 +94,11 @@ These two **real browser screenshots were supplied by the user**. They show exec
 
 ![Voice input and reply playback settings](https://cdn.jsdelivr.net/gh/asaotomo/Hx0-HawkEye@7cc2731ebe5997f2676340ba7316dd83dec6159b/v1.0.8/screenshots/v1.0.8/model-voice-settings.png)
 
-![Real completed-task bubble on a webpage](https://cdn.jsdelivr.net/gh/asaotomo/Hx0-HawkEye@7cc2731ebe5997f2676340ba7316dd83dec6159b/v1.0.8/screenshots/v1.0.8/task-bubble.png)
+<p align="center">
+  <a href="https://cdn.jsdelivr.net/gh/asaotomo/Hx0-HawkEye@7cc2731ebe5997f2676340ba7316dd83dec6159b/v1.0.8/screenshots/v1.0.8/task-bubble.png">
+    <img src="https://cdn.jsdelivr.net/gh/asaotomo/Hx0-HawkEye@7cc2731ebe5997f2676340ba7316dd83dec6159b/v1.0.8/screenshots/v1.0.8/task-bubble.png" alt="Real completed-task bubble on a webpage">
+  </a>
+</p>
 
 </details>
 
