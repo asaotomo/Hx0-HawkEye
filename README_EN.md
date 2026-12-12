@@ -14,9 +14,9 @@ Version 1.0.8 adds 24 Fuzz dictionaries, number generation, persistent custom di
 
 [1.0.8 highlights](#whats-new) · [All features](#features) · [Community / PRO](#editions) · [Download and install](#install) · [Quick start](#quick-start) · [Full release history](#history)
 
-![Hx0 HawkEye 1.0.8 English poster](https://raw.githubusercontent.com/asaotomo/Hx0-HawkEye/v1.0.8/assets/posters/hawkeye-v1.0.8-en.png)
+![Hx0 HawkEye 1.0.8 English poster](https://cdn.jsdelivr.net/gh/asaotomo/Hx0-HawkEye@7cc2731ebe5997f2676340ba7316dd83dec6159b/v1.0.8/posters/hawkeye-v1.0.8-en.png)
 
-[中文海报](https://raw.githubusercontent.com/asaotomo/Hx0-HawkEye/v1.0.8/assets/posters/hawkeye-v1.0.8.png) · [Real scenarios and examples](#real-ui)
+[中文海报](https://cdn.jsdelivr.net/gh/asaotomo/Hx0-HawkEye@7cc2731ebe5997f2676340ba7316dd83dec6159b/v1.0.8/posters/hawkeye-v1.0.8.png) · [Real scenarios and examples](#real-ui)
 
 *Sample data illustrates the workflow.*
 
@@ -44,15 +44,15 @@ The Fuzz, dictionary-preview and comparison-card screenshots show the **running,
 
 **Input:** start `1`, end `1000`, step `1`. **Action:** generate the range, select one of 24 builtin categories, or import and save a custom dictionary. **Result:** 1,000 entries for the current injection point; saved dictionaries can be selected again or deleted.
 
-![Number ranges, builtin dictionaries and a saved custom dictionary](https://raw.githubusercontent.com/asaotomo/Hx0-HawkEye/v1.0.8/assets/screenshots/v1.0.8/fuzz-dictionaries.png)
+![Number ranges, builtin dictionaries and a saved custom dictionary](https://cdn.jsdelivr.net/gh/asaotomo/Hx0-HawkEye@7cc2731ebe5997f2676340ba7316dd83dec6159b/v1.0.8/screenshots/v1.0.8/fuzz-dictionaries.png)
 
 **Run example:** a local JSON POST with 36 mutations plus one baseline. The toolbar shows progress and dictionary controls collapse on start. Select a result and drag the divider upward to enlarge the request and response. Status differences illustrate result inspection, not a vulnerability finding.
 
-![Actual local POST Fuzz progress](https://raw.githubusercontent.com/asaotomo/Hx0-HawkEye/v1.0.8/assets/screenshots/v1.0.8/fuzz-progress.png)
+![Actual local POST Fuzz progress](https://cdn.jsdelivr.net/gh/asaotomo/Hx0-HawkEye@7cc2731ebe5997f2676340ba7316dd83dec6159b/v1.0.8/screenshots/v1.0.8/fuzz-progress.png)
 
 <details><summary>Inspect the actual POST packets and enlarged reading area</summary>
 
-![Request and response after dragging the divider upward](https://raw.githubusercontent.com/asaotomo/Hx0-HawkEye/v1.0.8/assets/screenshots/v1.0.8/fuzz-packets.png)
+![Request and response after dragging the divider upward](https://cdn.jsdelivr.net/gh/asaotomo/Hx0-HawkEye@7cc2731ebe5997f2676340ba7316dd83dec6159b/v1.0.8/screenshots/v1.0.8/fuzz-packets.png)
 
 </details>
 
@@ -60,19 +60,19 @@ The Fuzz, dictionary-preview and comparison-card screenshots show the **running,
 
 **Input:** two fictional usernames × three demo passwords. **Action:** choose Cartesian combinations against an owned local login fixture, capped at six. **Result:** six cases plus one baseline. The fixed demo combination returns 200; the others return 401. Inspect the actual substituted values and response body for each row.
 
-![Two-point 2×3 combinations with synthetic local login results](https://raw.githubusercontent.com/asaotomo/Hx0-HawkEye/v1.0.8/assets/screenshots/v1.0.8/fuzz-two-point-example.png)
+![Two-point 2×3 combinations with synthetic local login results](https://cdn.jsdelivr.net/gh/asaotomo/Hx0-HawkEye@7cc2731ebe5997f2676340ba7316dd83dec6159b/v1.0.8/screenshots/v1.0.8/fuzz-two-point-example.png)
 
 #### Scenario 3: ask Agent to preview by dictionary ID
 
 **Input:** “Find path dictionaries and preview three local Fuzz cases by dictionary ID without sending requests.” **Action:** Agent calls `hawkeye_fuzz_dictionary`, then `hawkeye_fuzz_run` with `dry_run`. **Result:** three planned entries from `sensitive_dirs`, with no requests dispatched to the target. MCP clients can use the same tools; execution needs an authorized target and a bounded case count.
 
-![Agent querying the real dictionary tool and previewing Fuzz](https://raw.githubusercontent.com/asaotomo/Hx0-HawkEye/v1.0.8/assets/screenshots/v1.0.8/agent-fuzz-dictionary-preview.png)
+![Agent querying the real dictionary tool and previewing Fuzz](https://cdn.jsdelivr.net/gh/asaotomo/Hx0-HawkEye@7cc2731ebe5997f2676340ba7316dd83dec6159b/v1.0.8/screenshots/v1.0.8/agent-fuzz-dictionary-preview.png)
 
 #### Scenario 4: turn multiple items into an interactive card
 
 **Input:** “Summarize the 1.0.8 changes in an interactive card and label the data as a local demonstration.” **Result:** the real Agent UI renders the demo reply as an expandable comparison card. Turning Generative UI off preserves readable text and details. Actual replies depend on the configured model.
 
-![Generative UI comparison card in Agent](https://raw.githubusercontent.com/asaotomo/Hx0-HawkEye/v1.0.8/assets/screenshots/v1.0.8/agent-generative-ui.png)
+![Generative UI comparison card in Agent](https://cdn.jsdelivr.net/gh/asaotomo/Hx0-HawkEye@7cc2731ebe5997f2676340ba7316dd83dec6159b/v1.0.8/screenshots/v1.0.8/agent-generative-ui.png)
 
 #### Scenario 5: voice input → webpage task bubble → playback and Agent
 
@@ -80,11 +80,11 @@ These two **real browser screenshots were supplied by the user**. They show exec
 
 **Step 1: follow the task without leaving the webpage.** Hold the HawkEye floating ball to record, transcribe and send a task. The bubble shows its state, completed steps and latest action, with controls to pause or open Agent. This capture shows “Analyzing results” after `browser_read_text`.
 
-[![Voice task progress and latest browser action in the webpage bubble](https://raw.githubusercontent.com/asaotomo/Hx0-HawkEye/44b5da913921959082455d65bbb34c48f8d319e8/v1.0.8/voice-task-progress.png)](https://raw.githubusercontent.com/asaotomo/Hx0-HawkEye/44b5da913921959082455d65bbb34c48f8d319e8/v1.0.8/voice-task-progress.png)
+[![Voice task progress and latest browser action in the webpage bubble](https://cdn.jsdelivr.net/gh/asaotomo/Hx0-HawkEye@7cc2731ebe5997f2676340ba7316dd83dec6159b/v1.0.8/voice-task-progress-trimmed.webp)](https://cdn.jsdelivr.net/gh/asaotomo/Hx0-HawkEye@7cc2731ebe5997f2676340ba7316dd83dec6159b/v1.0.8/voice-task-progress-trimmed.webp)
 
 **Step 2: read or play the result and open the same Agent conversation.** After completion, the bubble exposes the reply and playback controls. **Open Agent floating window** reveals the full reply and interactive cards. The screenshot shows active playback with a Stop playback control alongside the matching Agent conversation.
 
-[![Completed voice task, active reply playback and the same Agent conversation](https://raw.githubusercontent.com/asaotomo/Hx0-HawkEye/44b5da913921959082455d65bbb34c48f8d319e8/v1.0.8/voice-task-playback.png)](https://raw.githubusercontent.com/asaotomo/Hx0-HawkEye/44b5da913921959082455d65bbb34c48f8d319e8/v1.0.8/voice-task-playback.png)
+[![Completed voice task, active reply playback and the same Agent conversation](https://cdn.jsdelivr.net/gh/asaotomo/Hx0-HawkEye@7cc2731ebe5997f2676340ba7316dd83dec6159b/v1.0.8/voice-task-playback-trimmed.webp)](https://cdn.jsdelivr.net/gh/asaotomo/Hx0-HawkEye@7cc2731ebe5997f2676340ba7316dd83dec6159b/v1.0.8/voice-task-playback-trimmed.webp)
 
 *Start HawkEye voice input from its floating ball or the Agent microphone. Baidu's “Voice input” button in the screenshot belongs to the website. Click an image for its original resolution.*
 
@@ -92,9 +92,9 @@ These two **real browser screenshots were supplied by the user**. They show exec
 
 **Action:** configure dictation, tab muting during recording and reply playback in the DeepSeek companion settings; start a voice task from the floating ball. **Result:** read or play the completed reply in the bubble, or open the same Agent conversation. The image shows the real completed-task bubble with a demo reply; speech recognition and generation require your configured service.
 
-![Voice input and reply playback settings](https://raw.githubusercontent.com/asaotomo/Hx0-HawkEye/v1.0.8/assets/screenshots/v1.0.8/model-voice-settings.png)
+![Voice input and reply playback settings](https://cdn.jsdelivr.net/gh/asaotomo/Hx0-HawkEye@7cc2731ebe5997f2676340ba7316dd83dec6159b/v1.0.8/screenshots/v1.0.8/model-voice-settings.png)
 
-![Real completed-task bubble on a webpage](https://raw.githubusercontent.com/asaotomo/Hx0-HawkEye/v1.0.8/assets/screenshots/v1.0.8/task-bubble.png)
+![Real completed-task bubble on a webpage](https://cdn.jsdelivr.net/gh/asaotomo/Hx0-HawkEye@7cc2731ebe5997f2676340ba7316dd83dec6159b/v1.0.8/screenshots/v1.0.8/task-bubble.png)
 
 </details>
 
@@ -153,35 +153,35 @@ Chrome and Firefox support up to **4 different chats running at once**. Follow-u
 + **Close to the real browser session**: observes page XHR / Fetch / WebSocket traffic. Replay can reuse relevant session context, subject to browser and site rules for cookies, request permissions, and response bodies.
 + **Browser-based workflow**: load the extension and set target rules to start capturing for development, API triage, and **authorized** first-pass review.
 
-![](https://github.com/user-attachments/assets/c94f0426-8bfb-4c8c-afa0-bece07a583af)
+![](https://cdn.jsdelivr.net/gh/asaotomo/Hx0-HawkEye@7cc2731ebe5997f2676340ba7316dd83dec6159b/legacy/c94f0426-8bfb-4c8c-afa0-bece07a583af.webp)
 
 #### 🤖 Differentiator: end-to-end AI (BYOK)
 Bring your own model API (BYOK) and embed AI into the sidebar workflow:
 
 + **Smart cases & payload generation**: structured test ideas in the replay workbench; context-aware mutated payloads in micro Fuzz—without bloated static wordlists.
 
-![](https://github.com/user-attachments/assets/0224c67f-68f8-4784-b8d7-70bc5bc595d3)
+![](https://cdn.jsdelivr.net/gh/asaotomo/Hx0-HawkEye@7cc2731ebe5997f2676340ba7316dd83dec6159b/legacy/0224c67f-68f8-4784-b8d7-70bc5bc595d3.webp)
 
-![](https://github.com/user-attachments/assets/fff2297b-b156-4dd7-b94d-cd3927e244ca)
+![](https://cdn.jsdelivr.net/gh/asaotomo/Hx0-HawkEye@7cc2731ebe5997f2676340ba7316dd83dec6159b/legacy/fff2297b-b156-4dd7-b94d-cd3927e244ca.webp)
 
-![](https://github.com/user-attachments/assets/d763a097-c650-4f8a-b4fd-a18a13144dba)
+![](https://cdn.jsdelivr.net/gh/asaotomo/Hx0-HawkEye@7cc2731ebe5997f2676340ba7316dd83dec6159b/legacy/d763a097-c650-4f8a-b4fd-a18a13144dba.webp)
 
-![](https://github.com/user-attachments/assets/7cc11ab1-c3d9-42c8-95ca-6d223cb51aaf)
+![](https://cdn.jsdelivr.net/gh/asaotomo/Hx0-HawkEye@7cc2731ebe5997f2676340ba7316dd83dec6159b/legacy/7cc11ab1-c3d9-42c8-95ca-6d223cb51aaf.webp)
 
 + **Single-request analysis**: AI uses the request and response evidence actually captured; when an original response body is unavailable, diagnostics explain the gap rather than treating replay as the original response.
 
-![](https://github.com/user-attachments/assets/9897a393-41fc-4a20-a4a5-525e5704796e)
+![](https://cdn.jsdelivr.net/gh/asaotomo/Hx0-HawkEye@7cc2731ebe5997f2676340ba7316dd83dec6159b/legacy/9897a393-41fc-4a20-a4a5-525e5704796e.webp)
 
 + **Batch synthesis**: select multiple packets in a dedicated workbench; AI extracts patterns across APIs and third-party calls to support supply-chain / dependency-surface **first-pass** review.
 
-![](https://github.com/user-attachments/assets/a34486fd-3638-4b19-9991-b10c39179bd6)
+![](https://cdn.jsdelivr.net/gh/asaotomo/Hx0-HawkEye@7cc2731ebe5997f2676340ba7316dd83dec6159b/legacy/a34486fd-3638-4b19-9991-b10c39179bd6.webp)
 
 + **Dual-engine static hunting**: **built-in dark-link rules + AI contextual interpretation** for batch replay across pages and broad static coverage.
 
 
-![](https://github.com/user-attachments/assets/5c60dfe2-aeca-48fc-8e26-5b59c28200c1)
+![](https://cdn.jsdelivr.net/gh/asaotomo/Hx0-HawkEye@7cc2731ebe5997f2676340ba7316dd83dec6159b/legacy/5c60dfe2-aeca-48fc-8e26-5b59c28200c1.webp)
 
-![](https://github.com/user-attachments/assets/41bdefd6-3c29-4e53-9a5f-e0cf6a95720b)
+![](https://cdn.jsdelivr.net/gh/asaotomo/Hx0-HawkEye@7cc2731ebe5997f2676340ba7316dd83dec6159b/legacy/41bdefd6-3c29-4e53-9a5f-e0cf6a95720b.webp)
 
 ---
 
@@ -196,15 +196,15 @@ With **SPAs, heavy XHR/Fetch, and WebSocket**, engineers constantly switch betwe
 ## 3. Features
 Core flow: **Capture** (optional **WebSocket**) → **Filter** → **Detail** → **Replay** (HTTP / **WebSocket frames**; optional **AI test cases**) → **Micro Fuzz** (HTTP / **WS**; optional **AI payloads**) → **Dark-link / AI packet analysis** (including **batch AI / dark-link workbenches** after multi-select) → **AI Task Console** (Pro, multi-stage automation).
 
-![](https://github.com/user-attachments/assets/67fa397b-ff68-4713-abe6-f58358515576)
+![](https://cdn.jsdelivr.net/gh/asaotomo/Hx0-HawkEye@7cc2731ebe5997f2676340ba7316dd83dec6159b/legacy/67fa397b-ff68-4713-abe6-f58358515576.webp)
 
-![](https://github.com/user-attachments/assets/bca01d9f-e391-41c0-b238-482ff2286af1)
+![](https://cdn.jsdelivr.net/gh/asaotomo/Hx0-HawkEye@7cc2731ebe5997f2676340ba7316dd83dec6159b/legacy/bca01d9f-e391-41c0-b238-482ff2286af1.webp)
 
-![](https://github.com/user-attachments/assets/410628b4-05b7-42c2-95a0-b83becb95fbb)
+![](https://cdn.jsdelivr.net/gh/asaotomo/Hx0-HawkEye@7cc2731ebe5997f2676340ba7316dd83dec6159b/legacy/410628b4-05b7-42c2-95a0-b83becb95fbb.webp)
 
-![](https://github.com/user-attachments/assets/310b0cb7-d813-4cca-a389-7a1b55850a6a)
+![](https://cdn.jsdelivr.net/gh/asaotomo/Hx0-HawkEye@7cc2731ebe5997f2676340ba7316dd83dec6159b/legacy/310b0cb7-d813-4cca-a389-7a1b55850a6a.webp)
 
-![](https://github.com/user-attachments/assets/74ac68db-1903-4207-ba73-1e27106a2131)
+![](https://cdn.jsdelivr.net/gh/asaotomo/Hx0-HawkEye@7cc2731ebe5997f2676340ba7316dd83dec6159b/legacy/74ac68db-1903-4207-ba73-1e27106a2131.webp)
 
 | Module | Description |
 | --- | --- |
@@ -373,7 +373,7 @@ The scripts workbench also imports `.user.js` and ordinary JavaScript, with edit
 
 Type `@` anywhere in the composer to open the context menu shown below. Model image-input settings are saved per model; local QR and barcode scanning also works with model vision disabled.
 
-![Agent context menu: selected webpage text, tabs, Skills, browser bookmarks and local file uploads](https://github.com/user-attachments/assets/3d170d35-9553-41cc-bce1-d131d10fabb5)
+![Agent context menu: selected webpage text, tabs, Skills, browser bookmarks and local file uploads](https://cdn.jsdelivr.net/gh/asaotomo/Hx0-HawkEye@7cc2731ebe5997f2676340ba7316dd83dec6159b/legacy/3d170d35-9553-41cc-bce1-d131d10fabb5.webp)
 
 Start with a clear, read-only goal:
 
@@ -408,7 +408,7 @@ Three-point walkthrough:
 3. Choose the mode, concurrency and delay. Check the preview and execution limit before starting. Four values at each of three points give **4 × 4 × 4 = 64** Cartesian combinations, plus one baseline request.
 4. Select a result and inspect the actual substituted request alongside the status, response length, timing and body. HTTP 200 alone does not indicate a vulnerability.
 
-![Three marked injection points in Replay](https://github.com/user-attachments/assets/1cd1980e-aeef-446f-9fe7-5d34455fae3a)
+![Three marked injection points in Replay](https://cdn.jsdelivr.net/gh/asaotomo/Hx0-HawkEye@7cc2731ebe5997f2676340ba7316dd83dec6159b/legacy/1cd1980e-aeef-446f-9fe7-5d34455fae3a.webp)
 
 ![Independent payload lists, 64 combinations and request/response inspection](https://github.com/user-attachments/assets/edf0a1ae-05de-428d-871a-927f25475711)
 
@@ -759,20 +759,20 @@ This `1.0.1` update primarily focuses on the enhancement of two professional edi
 - **Smart Proxy Dispatcher (Professional Edition)**: Added a proxy dispatch entry below the `Capture Type / Suffix`on the basic settings page. It can forward browser requests matching site rules to Burp, Yakit, or other upstream proxies, while unmatched requests continue on their original network path. This is suitable for integrating "native browser session capture" and "in-depth proxy debugging" into a single workflow, reducing the overhead of frequently switching system proxies.
   
 
-![image](https://github.com/user-attachments/assets/64221294-63da-4aff-aeec-69250f0b6650)
+![image](https://cdn.jsdelivr.net/gh/asaotomo/Hx0-HawkEye@7cc2731ebe5997f2676340ba7316dd83dec6159b/legacy/64221294-63da-4aff-aeec-69250f0b6650.webp)
 
 
 - **Encryption Logic Intelligent Analysis (Professional Edition)**: Located to the right of the AI Analysis button. The model combines clues from the current request's URL, parameters, headers, body, and response, along with function names, field names, and submission flows from JS/HTML on the same page, to help determine if encoding, hashing, signing, or hybrid encryption is implemented on the front-end. It is suitable for reviewing changes in signature chains before and after packet modification.（In a nutshell: Let AI help you guess encryption, encoding, or signature logic, saving you the time of manual reverse engineering.）
 
-  ![image](https://github.com/user-attachments/assets/f6a6e38e-21c2-4531-b6a9-56234e43e043)
+  ![image](https://cdn.jsdelivr.net/gh/asaotomo/Hx0-HawkEye@7cc2731ebe5997f2676340ba7316dd83dec6159b/legacy/f6a6e38e-21c2-4531-b6a9-56234e43e043.webp)
 
-  ![image](https://github.com/user-attachments/assets/718d6ad7-1f99-4c99-b3c7-108afdd48ac0)
+  ![image](https://cdn.jsdelivr.net/gh/asaotomo/Hx0-HawkEye@7cc2731ebe5997f2676340ba7316dd83dec6159b/legacy/718d6ad7-1f99-4c99-b3c7-108afdd48ac0.webp)
 
-  ![image](https://github.com/user-attachments/assets/213b5822-bcf7-404c-baa7-69111dd1116b)
+  ![image](https://cdn.jsdelivr.net/gh/asaotomo/Hx0-HawkEye@7cc2731ebe5997f2676340ba7316dd83dec6159b/legacy/213b5822-bcf7-404c-baa7-69111dd1116b.webp)
 
-  ![image](https://github.com/user-attachments/assets/b762a1cc-6054-4d17-9fa1-0adec61f35b8)
+  ![image](https://cdn.jsdelivr.net/gh/asaotomo/Hx0-HawkEye@7cc2731ebe5997f2676340ba7316dd83dec6159b/legacy/b762a1cc-6054-4d17-9fa1-0adec61f35b8.webp)
 
-  ![image](https://github.com/user-attachments/assets/e255ea62-6817-4ad3-815e-c1f7b40c77e2)
+  ![image](https://cdn.jsdelivr.net/gh/asaotomo/Hx0-HawkEye@7cc2731ebe5997f2676340ba7316dd83dec6159b/legacy/e255ea62-6817-4ad3-815e-c1f7b40c77e2.webp)
 
   
 - **Stability Improvements**: Improved request-header display and reliability when switching between normal capture, interception and proxy settings.
@@ -788,7 +788,7 @@ This `1.0.1` update primarily focuses on the enhancement of two professional edi
 
 This `v1.0.2` release strengthens **HTTP replay headers**, adds a **WebSocket workbench**, expands the **AI Task Console** (**in-task hints**), and brings **intercept** to the Community Edition—boosting Web assessments, CTF workflows, and daily capture analysis.
 
-![v1 0 2海报-en](https://github.com/user-attachments/assets/98ec2d5e-e410-40c3-92fd-088a87f2d467)
+![v1 0 2海报-en](https://cdn.jsdelivr.net/gh/asaotomo/Hx0-HawkEye@7cc2731ebe5997f2676340ba7316dd83dec6159b/legacy/98ec2d5e-e410-40c3-92fd-088a87f2d467.webp)
 
 
 ## Main Updates
@@ -813,12 +813,12 @@ The AI Task Module currently supports two modes:
 - **Intelligent Penetration Mode**
   Designed for standard Web security testing scenarios. Based on the target site, historical traffic, and page context, the AI can automatically perform information gathering, entry-point analysis, attack modeling, vulnerability probing, and result evaluation.
   
-![a7d48640ee2e4fed8032b4cf48229b23](https://github.com/user-attachments/assets/707007d2-7dc9-48c2-8981-8e7732219690)
+![a7d48640ee2e4fed8032b4cf48229b23](https://cdn.jsdelivr.net/gh/asaotomo/Hx0-HawkEye@7cc2731ebe5997f2676340ba7316dd83dec6159b/legacy/707007d2-7dc9-48c2-8981-8e7732219690.webp)
 
 - **CTF Capture-the-Flag Mode**
   Designed for Web-based CTF challenges. The AI automatically plans solving strategies around challenge entry points, hints, response behaviors, and suspicious parameters. It attempts to construct exploitation requests and generates a post-analysis report after successfully capturing the Flag.
 
-  ![27e66bc42b733225d16ceccd9e78eed7](https://github.com/user-attachments/assets/a00c9dc2-8203-4a2a-aadd-ee32971d0138)
+  ![27e66bc42b733225d16ceccd9e78eed7](https://cdn.jsdelivr.net/gh/asaotomo/Hx0-HawkEye@7cc2731ebe5997f2676340ba7316dd83dec6159b/legacy/a00c9dc2-8203-4a2a-aadd-ee32971d0138.webp)
 
 AI Tasks record execution, request evidence, key payloads, Flag hits and final reports. Use **Supplementary hints** while a task runs to provide new information for its next steps. See the in-product User Manual §10.
 
@@ -828,20 +828,20 @@ Interception Mode is now officially available for Community Edition users (**HTT
 
 Community Edition users can now pause, inspect, modify, and forward requests through Interception Mode, making manual testing, parameter debugging, and request verification much more convenient.
 
-![image](https://github.com/user-attachments/assets/6154a019-fbbe-45d6-bbbf-3b68227db08b)
+![image](https://cdn.jsdelivr.net/gh/asaotomo/Hx0-HawkEye@7cc2731ebe5997f2676340ba7316dd83dec6159b/legacy/6154a019-fbbe-45d6-bbbf-3b68227db08b.webp)
 
 ### 4. WebSocket Capture, Replay, Micro Fuzz, and Intercept
 
 Enable **WebSocket** under capture types, then filter by type in the sidebar; handshakes often show as `GET 101`, frames as **`WS`** (**`OUT`** / **`IN`**). **Frame replay** shares the HTTP workbench and needs an **`OPEN`** page socket; **`§...§` + Micro Fuzz** uses the next inbound frame as the response. **Intercept** supports **per-frame** edit/forward/drop. Scope is page-created WebSockets inside the browser—not a system MITM. Details: User Manual §5.
 
-![image](https://github.com/user-attachments/assets/d7a6f0fa-4894-4e30-a729-2c962aad194a)
+![image](https://cdn.jsdelivr.net/gh/asaotomo/Hx0-HawkEye@7cc2731ebe5997f2676340ba7316dd83dec6159b/legacy/d7a6f0fa-4894-4e30-a729-2c962aad194a.webp)
 
 ### 5. AI Tasks: In-Task Supplementary Hints
 
 While a task runs, expand **Supplementary hints**, enter newly discovered parameters, responses, paths or CTF hints, and choose **Submit**. The task considers these details in later steps. Individual submissions and the queue have length limits; follow the interface prompts and do not paste real passwords.
 
-![image](https://github.com/user-attachments/assets/6634413a-4d35-4e2f-b286-5c7a88c29c84)
-![image](https://github.com/user-attachments/assets/c40d4f83-6d44-46a6-b8e3-d170f274c2f7)
+![image](https://cdn.jsdelivr.net/gh/asaotomo/Hx0-HawkEye@7cc2731ebe5997f2676340ba7316dd83dec6159b/legacy/6634413a-4d35-4e2f-b286-5c7a88c29c84.webp)
+![image](https://cdn.jsdelivr.net/gh/asaotomo/Hx0-HawkEye@7cc2731ebe5997f2676340ba7316dd83dec6159b/legacy/c40d4f83-6d44-46a6-b8e3-d170f274c2f7.webp)
 
 ### 6. AI Tasks: Execution Improvements
 
@@ -857,9 +857,9 @@ This `v1.0.3` release brings three main updates:
 
 The **AI Task Console** can inject built-in **penetration / CTF knowledge bases**, or **import external SKILL.md files and skill folders** from Advanced Settings. Pick libraries and submodules in the task panel—they are injected as context to support multi-stage automated testing and triage.
 
-![image](https://github.com/user-attachments/assets/82d7170f-cd6b-4e38-9b78-49a788af2b3a)
+![image](https://cdn.jsdelivr.net/gh/asaotomo/Hx0-HawkEye@7cc2731ebe5997f2676340ba7316dd83dec6159b/legacy/82d7170f-cd6b-4e38-9b78-49a788af2b3a.webp)
 
-![image](https://github.com/user-attachments/assets/9f970717-f7df-4dc6-910f-74c70b989cad)
+![image](https://cdn.jsdelivr.net/gh/asaotomo/Hx0-HawkEye@7cc2731ebe5997f2676340ba7316dd83dec6159b/legacy/9f970717-f7df-4dc6-910f-74c70b989cad.webp)
 
 
 ### 2. Capture & Intercept Experience Improvements
@@ -870,7 +870,7 @@ Smoother **capture / intercept** workflows in the sidebar: cleaner filtering and
 
 **Single-click** the popup **status badge** to open Software activation with a new **Online** tab for subscription or lifetime membership. Benefits sync online and are **cached locally**, so Pro features continue offline while the cache/subscription remains valid—alongside the existing **offline activation code** path for easier checkout and renewal.
 
-![image](https://github.com/user-attachments/assets/e2a80834-6d66-4ffa-bcf3-8151b322de59)
+![image](https://cdn.jsdelivr.net/gh/asaotomo/Hx0-HawkEye@7cc2731ebe5997f2676340ba7316dd83dec6159b/legacy/e2a80834-6d66-4ffa-bcf3-8151b322de59.webp)
 
 ---
 
@@ -882,9 +882,9 @@ This `v1.0.4` release brings four main updates:
 
 Import `.user.js` userscripts and manage them in the sidebar with one-click inject. AI can create or optimize scripts from traffic and tie them into capture, replay, and sensitive scanning. Use scripts you write, scripts created with AI, or scripts run by AI Tasks in the same workspace.
 
-![041bc1f31c42a9d53fedf9c92b972b9a](https://github.com/user-attachments/assets/067a5dab-9e00-4cd9-a964-012d5733f8d5)
+![041bc1f31c42a9d53fedf9c92b972b9a](https://cdn.jsdelivr.net/gh/asaotomo/Hx0-HawkEye@7cc2731ebe5997f2676340ba7316dd83dec6159b/legacy/067a5dab-9e00-4cd9-a964-012d5733f8d5.webp)
 
-![f48bb626b893c2efe11b0cdf9c8e69b9](https://github.com/user-attachments/assets/1e805ed7-b7ab-4fc8-a6b3-a9e779ce5507)
+![f48bb626b893c2efe11b0cdf9c8e69b9](https://cdn.jsdelivr.net/gh/asaotomo/Hx0-HawkEye@7cc2731ebe5997f2676340ba7316dd83dec6159b/legacy/1e805ed7-b7ab-4fc8-a6b3-a9e779ce5507.webp)
 
 
 ### 2. AI Task Smart Script Dispatch (Pro)
@@ -910,24 +910,24 @@ This `v1.0.5` release brings four main updates:
 
 Execution records appear on a timeline with expandable tool results. Drag the divider to adjust the log and report widths. Before starting, AI can help interpret the task brief. Reports include **findings and request / response evidence**, with support for encryption-logic analysis and advanced codec operations.
 
-![image](https://github.com/user-attachments/assets/a1e25ad7-7aa1-4b01-a42f-adec0a4dbcc6)
+![image](https://cdn.jsdelivr.net/gh/asaotomo/Hx0-HawkEye@7cc2731ebe5997f2676340ba7316dd83dec6159b/legacy/a1e25ad7-7aa1-4b01-a42f-adec0a4dbcc6.webp)
 
 ### 2. Thicker Skills Library + AI Generate Skill
 
 Built-in sub-modules expanded to **19 pentest + 28 CTF**; **Smart Enable** toggle per main Skill; **AI Generate Skill** in Advanced Settings—create a single skill or collection and save as standalone Skill, built-in sub-module, or append to an imported skill.
 
-![ac1eb01ce372ddf86b80d79ce4ac610b](https://github.com/user-attachments/assets/889cea2a-0751-434b-bab7-d2ff84bf4a0e)
+![ac1eb01ce372ddf86b80d79ce4ac610b](https://cdn.jsdelivr.net/gh/asaotomo/Hx0-HawkEye@7cc2731ebe5997f2676340ba7316dd83dec6159b/legacy/889cea2a-0751-434b-bab7-d2ff84bf4a0e.webp)
 
-![a9c5841467cee3adc1a220001c27b2b5](https://github.com/user-attachments/assets/15b6d6a5-8718-4442-a8d1-6a4a71be5a6a)
+![a9c5841467cee3adc1a220001c27b2b5](https://cdn.jsdelivr.net/gh/asaotomo/Hx0-HawkEye@7cc2731ebe5997f2676340ba7316dd83dec6159b/legacy/15b6d6a5-8718-4442-a8d1-6a4a71be5a6a.webp)
 
-![image](https://github.com/user-attachments/assets/68b436cd-5b20-466a-b425-dd7bb22750ed)
+![image](https://cdn.jsdelivr.net/gh/asaotomo/Hx0-HawkEye@7cc2731ebe5997f2676340ba7316dd83dec6159b/legacy/68b436cd-5b20-466a-b425-dd7bb22750ed.webp)
 
 
 ### 3. Codec Capabilities Completed
 
 Replay workbench adds **AES / DES / RSA / SM** and smart nested decode; built-in **Smart Decode Assistant** (enabled by default): select text on any page for common decode and hash hints; advanced AES / nested chains still go through replay or inline packet codec.
 
-![image](https://github.com/user-attachments/assets/c0ffab9d-2de8-4e67-8d24-2f24dc5250e9)
+![image](https://cdn.jsdelivr.net/gh/asaotomo/Hx0-HawkEye@7cc2731ebe5997f2676340ba7316dd83dec6159b/legacy/c0ffab9d-2de8-4e67-8d24-2f24dc5250e9.webp)
 
 
 ### 4. UX Improvements and Bug Fixes
@@ -942,7 +942,7 @@ Fixed various Chrome / Firefox system issues; better coordination among intercep
 
 HawkEye now exposes a security-oriented browser MCP, positioned like a security-specialized Playwright MCP. MCP-capable Agent Hosts such as Codex, Cursor, and LM Studio connect to `hx0-hawkeye`; the Host model can then autonomously call `browser_navigate`, `browser_type`, `browser_snapshot`, and HawkEye capture, replay, mutation, codec, TLS, sensitive-data, and evidence tools in the real browser. The loopback-only server supports stdio, Streamable HTTP, and legacy SSE and requires the user to enable the extension bridge. This capability is separate from the in-extension AI Task Console.
 
-![Codex, Cursor, or LM Studio controlling the browser through HawkEye MCP](https://github.com/user-attachments/assets/ff0c2671-6559-4f38-b6f5-2a6a50c5375a)
+![Codex, Cursor, or LM Studio controlling the browser through HawkEye MCP](https://cdn.jsdelivr.net/gh/asaotomo/Hx0-HawkEye@7cc2731ebe5997f2676340ba7316dd83dec6159b/legacy/ff0c2671-6559-4f38-b6f5-2a6a50c5375a.webp)
 
 ### 2. Browser-level Agent (PRO)
 

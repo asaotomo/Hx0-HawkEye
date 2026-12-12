@@ -11,9 +11,9 @@
 
 [1.0.8 更新亮点](#whats-new) · [完整功能介绍](#features) · [社区版 / 专业版](#editions) · [下载与安装](#install) · [三分钟上手](#quick-start) · [完整历史更新](#history)
 
-![Hx0 鹰眼 1.0.8 中文海报](https://raw.githubusercontent.com/asaotomo/Hx0-HawkEye/v1.0.8/assets/posters/hawkeye-v1.0.8.png)
+![Hx0 鹰眼 1.0.8 中文海报](https://cdn.jsdelivr.net/gh/asaotomo/Hx0-HawkEye@7cc2731ebe5997f2676340ba7316dd83dec6159b/v1.0.8/posters/hawkeye-v1.0.8.png)
 
-[English poster](https://raw.githubusercontent.com/asaotomo/Hx0-HawkEye/v1.0.8/assets/posters/hawkeye-v1.0.8-en.png) · [真实场景与样例](#real-ui)
+[English poster](https://cdn.jsdelivr.net/gh/asaotomo/Hx0-HawkEye@7cc2731ebe5997f2676340ba7316dd83dec6159b/v1.0.8/posters/hawkeye-v1.0.8-en.png) · [真实场景与样例](#real-ui)
 
 *演示数据仅用于说明操作流程。*
 
@@ -41,15 +41,15 @@
 
 **输入**：起始 `1`、结束 `1000`、步长 `1`。**操作**：一键生成数字；也可从 24 类内置字典选择，或将外部字典导入并保存。**结果**：当前注入点得到 1000 条数据；保存的字典下次可直接选择，也可删除。
 
-![数字范围、内置字典和已保存的用户字典](https://raw.githubusercontent.com/asaotomo/Hx0-HawkEye/v1.0.8/assets/screenshots/v1.0.8/fuzz-dictionaries.png)
+![数字范围、内置字典和已保存的用户字典](https://cdn.jsdelivr.net/gh/asaotomo/Hx0-HawkEye@7cc2731ebe5997f2676340ba7316dd83dec6159b/v1.0.8/screenshots/v1.0.8/fuzz-dictionaries.png)
 
 **执行样例**：本地 JSON POST，限本轮 36 条变异请求，另加 1 条基线。工具栏显示执行进度，开始后字典自动折叠；选中结果，再向上拖动分隔条放大请求与响应。此样例用状态码差异演示结果阅读，不代表发现漏洞。
 
-![本地 POST Fuzz 执行进度](https://raw.githubusercontent.com/asaotomo/Hx0-HawkEye/v1.0.8/assets/screenshots/v1.0.8/fuzz-progress.png)
+![本地 POST Fuzz 执行进度](https://cdn.jsdelivr.net/gh/asaotomo/Hx0-HawkEye@7cc2731ebe5997f2676340ba7316dd83dec6159b/v1.0.8/screenshots/v1.0.8/fuzz-progress.png)
 
 <details><summary>查看实际 POST 报文与上拉后的阅读区域</summary>
 
-![请求、响应和可上拉的报文阅读区域](https://raw.githubusercontent.com/asaotomo/Hx0-HawkEye/v1.0.8/assets/screenshots/v1.0.8/fuzz-packets.png)
+![请求、响应和可上拉的报文阅读区域](https://cdn.jsdelivr.net/gh/asaotomo/Hx0-HawkEye@7cc2731ebe5997f2676340ba7316dd83dec6159b/v1.0.8/screenshots/v1.0.8/fuzz-packets.png)
 
 </details>
 
@@ -57,19 +57,19 @@
 
 **输入**：2 个虚构用户名 × 3 个演示密码。**操作**：对本机登录演示接口选择「全部组合」，执行上限为 6。**结果**：6 条组合加 1 条基线；固定演示组合返回 200，其余返回 401。可直接核对每一行的替换值和响应正文。
 
-![双注入点 2×3 组合与本地演示结果](https://raw.githubusercontent.com/asaotomo/Hx0-HawkEye/v1.0.8/assets/screenshots/v1.0.8/fuzz-two-point-example.png)
+![双注入点 2×3 组合与本地演示结果](https://cdn.jsdelivr.net/gh/asaotomo/Hx0-HawkEye@7cc2731ebe5997f2676340ba7316dd83dec6159b/v1.0.8/screenshots/v1.0.8/fuzz-two-point-example.png)
 
 #### 场景 3：让 Agent 按字典 ID 预览测试计划
 
 **输入**：「查询路径字典，使用字典 ID 预览 3 项本地 Fuzz 计划，不发送请求。」**操作**：Agent 调用 `hawkeye_fuzz_dictionary` 查询，再调用 `hawkeye_fuzz_run` 的 `dry_run`。**结果**：展示 `sensitive_dirs` 的 3 条计划；本次预览不向目标派发请求。MCP 客户端可使用同一组工具；执行时需指定授权目标与数量上限。
 
-![Agent 实际查询字典并预览 Fuzz 计划](https://raw.githubusercontent.com/asaotomo/Hx0-HawkEye/v1.0.8/assets/screenshots/v1.0.8/agent-fuzz-dictionary-preview.png)
+![Agent 实际查询字典并预览 Fuzz 计划](https://cdn.jsdelivr.net/gh/asaotomo/Hx0-HawkEye@7cc2731ebe5997f2676340ba7316dd83dec6159b/v1.0.8/screenshots/v1.0.8/agent-fuzz-dictionary-preview.png)
 
 #### 场景 4：把多项结果变成可交互卡片
 
 **输入**：「用交互卡片整理 1.0.8 的功能变化，注明本地演示数据。」**结果**：真实 Agent 界面把演示回复渲染为可展开的对比卡片；关闭生成式 UI 后仍可阅读文字与详情。实际输出取决于所配置模型。
 
-![Agent 生成式 UI 对比卡片样例](https://raw.githubusercontent.com/asaotomo/Hx0-HawkEye/v1.0.8/assets/screenshots/v1.0.8/agent-generative-ui.png)
+![Agent 生成式 UI 对比卡片样例](https://cdn.jsdelivr.net/gh/asaotomo/Hx0-HawkEye@7cc2731ebe5997f2676340ba7316dd83dec6159b/v1.0.8/screenshots/v1.0.8/agent-generative-ui.png)
 
 #### 场景 5：语音输入 → 网页任务气泡 → 朗读与 Agent 联动
 
@@ -77,11 +77,11 @@
 
 **第一步：在当前网页内查看执行状态。** 长按鹰眼悬浮球录音、识别并发送任务后，气泡显示运行状态、已执行步数与最近操作；可暂停任务或打开 Agent 悬浮窗。图中为「正在分析结果」，最近操作是 `browser_read_text`。
 
-[![语音任务在网页内显示执行进度与最近操作](https://raw.githubusercontent.com/asaotomo/Hx0-HawkEye/44b5da913921959082455d65bbb34c48f8d319e8/v1.0.8/voice-task-progress.png)](https://raw.githubusercontent.com/asaotomo/Hx0-HawkEye/44b5da913921959082455d65bbb34c48f8d319e8/v1.0.8/voice-task-progress.png)
+[![语音任务在网页内显示执行进度与最近操作](https://cdn.jsdelivr.net/gh/asaotomo/Hx0-HawkEye@7cc2731ebe5997f2676340ba7316dd83dec6159b/v1.0.8/voice-task-progress-trimmed.webp)](https://cdn.jsdelivr.net/gh/asaotomo/Hx0-HawkEye@7cc2731ebe5997f2676340ba7316dd83dec6159b/v1.0.8/voice-task-progress-trimmed.webp)
 
 **第二步：完成后阅读、朗读，并打开同一段 Agent 对话。** 气泡显示完成结果和播放控制；点击「打开 Agent 悬浮窗」可继续查看完整回复与交互卡片。图中同时展示「停止播放」状态、同一段回复与 Agent 窗口。
 
-[![语音任务完成后的朗读、结果气泡与 Agent 悬浮窗联动](https://raw.githubusercontent.com/asaotomo/Hx0-HawkEye/44b5da913921959082455d65bbb34c48f8d319e8/v1.0.8/voice-task-playback.png)](https://raw.githubusercontent.com/asaotomo/Hx0-HawkEye/44b5da913921959082455d65bbb34c48f8d319e8/v1.0.8/voice-task-playback.png)
+[![语音任务完成后的朗读、结果气泡与 Agent 悬浮窗联动](https://cdn.jsdelivr.net/gh/asaotomo/Hx0-HawkEye@7cc2731ebe5997f2676340ba7316dd83dec6159b/v1.0.8/voice-task-playback-trimmed.webp)](https://cdn.jsdelivr.net/gh/asaotomo/Hx0-HawkEye@7cc2731ebe5997f2676340ba7316dd83dec6159b/v1.0.8/voice-task-playback-trimmed.webp)
 
 *语音入口为鹰眼悬浮球或 Agent 输入框的麦克风；截图中的百度「语音输入」属于网站自身功能。点击图片可查看原图。*
 
@@ -89,9 +89,9 @@
 
 **操作**：在 DeepSeek 辅助能力中配置语音输入、录音时静音和回复朗读；通过网页悬浮球进入语音任务。**结果**：任务完成后在气泡阅读、朗读回复，或打开同一段 Agent 对话。下图为演示任务的真实完成气泡；语音识别与生成须自行配置可用服务。
 
-![语音输入和回复朗读设置](https://raw.githubusercontent.com/asaotomo/Hx0-HawkEye/v1.0.8/assets/screenshots/v1.0.8/model-voice-settings.png)
+![语音输入和回复朗读设置](https://cdn.jsdelivr.net/gh/asaotomo/Hx0-HawkEye@7cc2731ebe5997f2676340ba7316dd83dec6159b/v1.0.8/screenshots/v1.0.8/model-voice-settings.png)
 
-![网页中的真实任务完成气泡](https://raw.githubusercontent.com/asaotomo/Hx0-HawkEye/v1.0.8/assets/screenshots/v1.0.8/task-bubble.png)
+![网页中的真实任务完成气泡](https://cdn.jsdelivr.net/gh/asaotomo/Hx0-HawkEye@7cc2731ebe5997f2676340ba7316dd83dec6159b/v1.0.8/screenshots/v1.0.8/task-bubble.png)
 
 </details>
 
@@ -150,30 +150,30 @@ Chrome 和 Firefox 都支持最多 **4 个不同聊天同时执行**。同一聊
 + **贴近真实浏览器会话**：在页面标签页中观察 XHR / Fetch / WebSocket；重放可复用相关会话上下文，但具体 Cookie、请求权限和响应体仍受浏览器与站点策略约束。
 + **浏览器内闭环**：加载扩展并设置目标后即可抓包，适合日常联调、接口排障及授权范围内的初筛。
 
-![](https://github.com/user-attachments/assets/1d68a72c-71b6-4d54-bcbd-c0598007419e)
+![](https://cdn.jsdelivr.net/gh/asaotomo/Hx0-HawkEye@7cc2731ebe5997f2676340ba7316dd83dec6159b/legacy/1d68a72c-71b6-4d54-bcbd-c0598007419e.webp)
 
 #### 🤖 杀手锏：全流程 AI 智能赋能 (BYOK)
 支持接入自有模型 API（BYOK），将 AI 无缝嵌入侧边栏工作流：
 
 + **智能用例与 Payload 生成**：在重放工作台自动梳理结构化测试思路；在微型 Fuzz 中结合上下文动态生成变异 Payload，告别臃肿的传统字典。
 
-![](https://github.com/user-attachments/assets/1543066f-cce2-415e-874e-7c23a77a8559)
+![](https://cdn.jsdelivr.net/gh/asaotomo/Hx0-HawkEye@7cc2731ebe5997f2676340ba7316dd83dec6159b/legacy/1543066f-cce2-415e-874e-7c23a77a8559.webp)
 
-![](https://github.com/user-attachments/assets/0de10dee-0eca-43e5-ae95-0fb86d6e866e)
+![](https://cdn.jsdelivr.net/gh/asaotomo/Hx0-HawkEye@7cc2731ebe5997f2676340ba7316dd83dec6159b/legacy/0de10dee-0eca-43e5-ae95-0fb86d6e866e.webp)
 
 + **单包深度解读**：对实际捕获到的请求与响应证据进行 AI 解析；原始响应体不可得时会说明缺失原因，不会把重放结果当作原始响应。
 
-![](https://github.com/user-attachments/assets/2363750e-46ff-4e68-8a3d-e2d5be5706d8)
+![](https://cdn.jsdelivr.net/gh/asaotomo/Hx0-HawkEye@7cc2731ebe5997f2676340ba7316dd83dec6159b/legacy/2363750e-46ff-4e68-8a3d-e2d5be5706d8.webp)
 
 + **批量归纳与分析**：在独立工作台中勾选多条数据包，AI 自动从接口族、第三方调用中提取规律，辅助供应链、依赖面等横向风险初筛。
 
-![](https://github.com/user-attachments/assets/cc3a9584-7e49-4203-8424-37e614086659)
+![](https://cdn.jsdelivr.net/gh/asaotomo/Hx0-HawkEye@7cc2731ebe5997f2676340ba7316dd83dec6159b/legacy/cc3a9584-7e49-4203-8424-37e614086659.webp)
 
 + **暗链与静态威胁初筛**：结合内置规则与可选 AI 语义解读，批量整理可疑外链和第三方脚本线索；结果仍需人工核验。
 
-![](https://github.com/user-attachments/assets/9bb26070-51da-420b-95fb-7d930b77f563)
+![](https://cdn.jsdelivr.net/gh/asaotomo/Hx0-HawkEye@7cc2731ebe5997f2676340ba7316dd83dec6159b/legacy/9bb26070-51da-420b-95fb-7d930b77f563.webp)
 
-![](https://github.com/user-attachments/assets/55f01b83-f29e-4fd8-9376-fa13828783ab)
+![](https://cdn.jsdelivr.net/gh/asaotomo/Hx0-HawkEye@7cc2731ebe5997f2676340ba7316dd83dec6159b/legacy/55f01b83-f29e-4fd8-9376-fa13828783ab.webp)
 
 ---
 
@@ -188,13 +188,13 @@ Chrome 和 Firefox 都支持最多 **4 个不同聊天同时执行**。同一聊
 ## 三、功能介绍
 核心工作流：**抓包**（可选 **WebSocket**）→ **筛选** → **看详情** → **重放**（HTTP / **WebSocket 帧**，可 **AI 生成测试用例**）→ **微型 Fuzz**（HTTP / **WS**，可 **AI 生成 Payload**）→ **暗链检测 / AI 报文分析**（支持勾选多条后的 **批量 AI / 暗链工作台**）→ **AI 任务台**（专业版，多阶段自动化）。
 
-![](https://github.com/user-attachments/assets/cc2a0d0e-6405-4227-bf08-43572dc9fe7d)
+![](https://cdn.jsdelivr.net/gh/asaotomo/Hx0-HawkEye@7cc2731ebe5997f2676340ba7316dd83dec6159b/legacy/cc2a0d0e-6405-4227-bf08-43572dc9fe7d.webp)
 
-![](https://github.com/user-attachments/assets/35a61a1b-525d-4119-a689-6a73f33afaac)
+![](https://cdn.jsdelivr.net/gh/asaotomo/Hx0-HawkEye@7cc2731ebe5997f2676340ba7316dd83dec6159b/legacy/35a61a1b-525d-4119-a689-6a73f33afaac.webp)
 
-![](https://github.com/user-attachments/assets/57a957fb-d012-4801-8cb4-e0d33420349c)
+![](https://cdn.jsdelivr.net/gh/asaotomo/Hx0-HawkEye@7cc2731ebe5997f2676340ba7316dd83dec6159b/legacy/57a957fb-d012-4801-8cb4-e0d33420349c.webp)
 
-![](https://github.com/user-attachments/assets/adb764e9-3466-481a-b58a-e521b3ea8218)
+![](https://cdn.jsdelivr.net/gh/asaotomo/Hx0-HawkEye@7cc2731ebe5997f2676340ba7316dd83dec6159b/legacy/adb764e9-3466-481a-b58a-e521b3ea8218.webp)
 
 | 模块 | 说明 |
 | --- | --- |
@@ -363,7 +363,7 @@ Hex / Base64 解码支持原始字节显示和「保存为文件」。例如，�
 
 在输入框任意位置输入 `@`，即可打开下图的上下文菜单。模型的图片输入设置按模型保存；关闭模型视觉输入后，二维码与条形码仍可在本地识别。
 
-![Agent 上下文菜单：引用网页选区、标签页、Skills、浏览器收藏夹与本地文件](https://github.com/user-attachments/assets/46fb8944-df3c-4994-83a0-5fb219bbfea9)
+![Agent 上下文菜单：引用网页选区、标签页、Skills、浏览器收藏夹与本地文件](https://cdn.jsdelivr.net/gh/asaotomo/Hx0-HawkEye@7cc2731ebe5997f2676340ba7316dd83dec6159b/legacy/46fb8944-df3c-4994-83a0-5fb219bbfea9.webp)
 
 第一次可以这样描述目标：
 
@@ -398,7 +398,7 @@ Hex / Base64 解码支持原始字节显示和「保存为文件」。例如，�
 3. 选择组合模式、并发与延迟，核对预览数量和执行上限，再开始测试。图中三个点各有 4 条数据，全部组合为 **4 × 4 × 4 = 64**，另加 1 条基线请求。
 4. 选中结果行，对照原请求检查实际替换值，再结合状态码、响应长度、耗时和正文判断差异。状态码为 200 并不代表发现漏洞。
 
-![重放台中标记三个注入点](https://github.com/user-attachments/assets/1cd1980e-aeef-446f-9fe7-5d34455fae3a)
+![重放台中标记三个注入点](https://cdn.jsdelivr.net/gh/asaotomo/Hx0-HawkEye@7cc2731ebe5997f2676340ba7316dd83dec6159b/legacy/1cd1980e-aeef-446f-9fe7-5d34455fae3a.webp)
 
 ![三个注入点的独立列表、64 组组合预览与请求响应对照](https://github.com/user-attachments/assets/edf0a1ae-05de-428d-871a-927f25475711)
 
@@ -749,17 +749,17 @@ Windows 可用 `Get-FileHash -Algorithm SHA256` 计算 ZIP 摘要，并与校验
 
 - **智能代理分流器（1.0.1 首发时为专业版，1.0.6 起社区版开放）**：在基础设置页 `抓包类型/后缀` 下方新增代理分流入口，可按站点规则把命中的浏览器请求转发到 Burp、Yakit 或其他上游代理，未命中的请求继续保持原有网络路径。适合把“浏览器原生会话抓包”与“代理深度调试”串成一个工作流，减少频繁切换系统代理的成本。
 
-  ![image](https://github.com/user-attachments/assets/db12989b-7d10-4b11-9859-a9da61a79d03)
+  ![image](https://cdn.jsdelivr.net/gh/asaotomo/Hx0-HawkEye@7cc2731ebe5997f2676340ba7316dd83dec6159b/legacy/db12989b-7d10-4b11-9859-a9da61a79d03.webp)
 
 - **加密逻辑智能分析（专业版）**：功能在AI分析按钮右侧，模型会结合当前请求的 URL、参数、请求头、Body、响应线索，以及同页 JS / HTML 中的函数名、字段名和提交流程，辅助判断前端是否做了编码、摘要、签名或混合加密，适合复核改包前后的签名链路变化。（一句话总结：让AI帮你猜加密/编码/签名逻辑，省去人肉逆向的时间。）
 
-  ![image](https://github.com/user-attachments/assets/727c7ad7-c5e8-438f-a9e7-cc7f7afe5697)
+  ![image](https://cdn.jsdelivr.net/gh/asaotomo/Hx0-HawkEye@7cc2731ebe5997f2676340ba7316dd83dec6159b/legacy/727c7ad7-c5e8-438f-a9e7-cc7f7afe5697.webp)
 
-  ![image](https://github.com/user-attachments/assets/2c431003-88c4-4b1f-90b3-07c749de443c)
+  ![image](https://cdn.jsdelivr.net/gh/asaotomo/Hx0-HawkEye@7cc2731ebe5997f2676340ba7316dd83dec6159b/legacy/2c431003-88c4-4b1f-90b3-07c749de443c.webp)
 
-  ![image](https://github.com/user-attachments/assets/ea538cdc-b9ce-4bfa-be6f-c762edb54f91)
+  ![image](https://cdn.jsdelivr.net/gh/asaotomo/Hx0-HawkEye@7cc2731ebe5997f2676340ba7316dd83dec6159b/legacy/ea538cdc-b9ce-4bfa-be6f-c762edb54f91.webp)
 
-  ![image](https://github.com/user-attachments/assets/1c145765-ab5e-41e5-b905-455964b64190)
+  ![image](https://cdn.jsdelivr.net/gh/asaotomo/Hx0-HawkEye@7cc2731ebe5997f2676340ba7316dd83dec6159b/legacy/1c145765-ab5e-41e5-b905-455964b64190.webp)
   
 - **稳定性补充**：改善请求头显示，以及普通抓包、拦截和代理切换时的稳定性。
 - **侧栏和批量页面优化**：侧栏报文展示与交互优化（双端一致），批量页面整体布局优化。
@@ -775,7 +775,7 @@ Windows 可用 `Get-FileHash -Algorithm SHA256` 计算 ZIP 摘要，并与校验
 
 本次 `V1.0.2` 围绕 **HTTP 重放增强**、**WebSocket 工作台**、**AI 任务台（含运行中补充线索）** 及 **社区版拦截开放** 等重点升级，进一步提升 Web 安全测试、CTF 与日常抓包分析效率。
 
-![v1 0 2海报](https://github.com/user-attachments/assets/853169b7-01bb-4f13-8d44-81fa68567e78)
+![v1 0 2海报](https://cdn.jsdelivr.net/gh/asaotomo/Hx0-HawkEye@7cc2731ebe5997f2676340ba7316dd83dec6159b/legacy/853169b7-01bb-4f13-8d44-81fa68567e78.webp)
 
 ## 主要更新
 
@@ -799,18 +799,18 @@ Windows 可用 `Get-FileHash -Algorithm SHA256` 计算 ZIP 摘要，并与校验
 - **智能渗透模式**  
   面向常规 Web 安全测试场景，AI 会基于目标站点、历史流量和页面上下文，自动进行信息收集、入口分析、攻击建模、漏洞探测和结果研判。
 
-  ![909110ca03be628642c272a91c8c7cc6](https://github.com/user-attachments/assets/e42f8720-613a-429b-952d-dd93fbb24a22)
+  ![909110ca03be628642c272a91c8c7cc6](https://cdn.jsdelivr.net/gh/asaotomo/Hx0-HawkEye@7cc2731ebe5997f2676340ba7316dd83dec6159b/legacy/e42f8720-613a-429b-952d-dd93fbb24a22.webp)
 
 
-  ![91bcbb07d5a3bd6db6ef5f9baea3563e](https://github.com/user-attachments/assets/fdaee4df-15b7-489d-8ecd-0462d7e9619d)
+  ![91bcbb07d5a3bd6db6ef5f9baea3563e](https://cdn.jsdelivr.net/gh/asaotomo/Hx0-HawkEye@7cc2731ebe5997f2676340ba7316dd83dec6159b/legacy/fdaee4df-15b7-489d-8ecd-0462d7e9619d.webp)
 
 
 - **CTF 夺旗模式**  
   面向 CTF Web 题目，AI 会围绕题目入口、提示、响应特征和可疑参数自动规划解题路径，尝试构造利用请求，并在命中 Flag 后生成复盘报告。
 
-  ![31c644c1426fc64801d7d1caac178e13](https://github.com/user-attachments/assets/c100544b-7ca3-4616-bb1a-7a45ddbeb64c)
+  ![31c644c1426fc64801d7d1caac178e13](https://cdn.jsdelivr.net/gh/asaotomo/Hx0-HawkEye@7cc2731ebe5997f2676340ba7316dd83dec6159b/legacy/c100544b-7ca3-4616-bb1a-7a45ddbeb64c.webp)
 
-  ![89ef599acf45a623a3dcd065a48c9119](https://github.com/user-attachments/assets/cd57e1c5-1a77-4d93-b3ea-5e124937b06e)
+  ![89ef599acf45a623a3dcd065a48c9119](https://cdn.jsdelivr.net/gh/asaotomo/Hx0-HawkEye@7cc2731ebe5997f2676340ba7316dd83dec6159b/legacy/cd57e1c5-1a77-4d93-b3ea-5e124937b06e.webp)
 
 
 AI 任务会记录执行过程、请求证据、关键 payload、Flag 命中结果和最终报告。运行中可使用工具栏 **「补充线索」** 提交新信息，帮助任务调整后续步骤。详见用户手册 §10。
@@ -821,19 +821,19 @@ AI 任务会记录执行过程、请求证据、关键 payload、Flag 命中结�
 
 社区版用户可以使用拦截模式完成请求暂停、查看、修改、放行等基础操作，更方便地进行手工测试、参数调试和请求验证。
 
-![image](https://github.com/user-attachments/assets/0f4cb847-e564-40c1-84f3-b6bc2b7a73c5)
+![image](https://cdn.jsdelivr.net/gh/asaotomo/Hx0-HawkEye@7cc2731ebe5997f2676340ba7316dd83dec6159b/legacy/0f4cb847-e564-40c1-84f3-b6bc2b7a73c5.webp)
 
 ### 4. WebSocket 抓包、重放、微型 Fuzz 与拦截改包
 
 弹窗勾选 **WebSocket** 后，侧栏可按类型筛选；握手多为 `GET 101`，数据帧为 **`WS`**（**`OUT`** / **`IN`**）。**帧重放** 与 HTTP 共用重放工作台，依赖页内 **`OPEN`** 连接；**`§...§` + 微型 Fuzz** 以下一条入站帧为响应。**拦截** 下支持 **帧级** 编辑/放行/丢弃。定位为浏览器内页面 JS 创建的 WebSocket，非系统级 MITM；细节见用户手册 §5。
 
-![image](https://github.com/user-attachments/assets/392bcbfd-4356-459d-a6eb-0c2d58ff8bcd)
+![image](https://cdn.jsdelivr.net/gh/asaotomo/Hx0-HawkEye@7cc2731ebe5997f2676340ba7316dd83dec6159b/legacy/392bcbfd-4356-459d-a6eb-0c2d58ff8bcd.webp)
 
 ### 5. AI 任务：运行中「补充线索」
 
 任务执行中展开 **「补充线索」**，输入新发现的参数、回显、入口或 CTF 提示，点击 **「提交」**。任务会在后续步骤参考这些信息；单次提交和队列均有长度限制，请按界面提示填写。不要粘贴真实口令。
-![image](https://github.com/user-attachments/assets/a81e5507-1561-413e-971d-db82ae7fbf0e)
-![image](https://github.com/user-attachments/assets/e6ddb672-c912-4099-9ad7-fdd82fe6efc9)
+![image](https://cdn.jsdelivr.net/gh/asaotomo/Hx0-HawkEye@7cc2731ebe5997f2676340ba7316dd83dec6159b/legacy/a81e5507-1561-413e-971d-db82ae7fbf0e.webp)
+![image](https://cdn.jsdelivr.net/gh/asaotomo/Hx0-HawkEye@7cc2731ebe5997f2676340ba7316dd83dec6159b/legacy/e6ddb672-c912-4099-9ad7-fdd82fe6efc9.webp)
 
 ### 6. AI 任务：执行体验改进
 
@@ -849,10 +849,10 @@ AI 任务会参考已有请求证据和失败步骤，调整后续计划；达�
 
 AI 任务台可注入内置 **渗透 / CTF 知识库**，也支持在高级设置 **导入外部 SKILL.md 或技能目录**；任务面板可按需勾选库与子模块，启动后作为上下文辅助多阶段自动化测试与研判。
 
-![image](https://github.com/user-attachments/assets/63206722-eef8-4e76-ab67-64d631c17644)
+![image](https://cdn.jsdelivr.net/gh/asaotomo/Hx0-HawkEye@7cc2731ebe5997f2676340ba7316dd83dec6159b/legacy/63206722-eef8-4e76-ab67-64d631c17644.webp)
 
 
-![image](https://github.com/user-attachments/assets/6d56a214-5d1c-4181-b421-fc1783f03c40)
+![image](https://cdn.jsdelivr.net/gh/asaotomo/Hx0-HawkEye@7cc2731ebe5997f2676340ba7316dd83dec6159b/legacy/6d56a214-5d1c-4181-b421-fc1783f03c40.webp)
 
 
 ### 2. 抓包与拦截体验优化
@@ -863,7 +863,7 @@ AI 任务台可注入内置 **渗透 / CTF 知识库**，也支持在高级设�
 
 单击弹窗 **状态徽章** 打开「软件激活」，新增 **在线激活** Tab，支持订阅或永久会员；权益联网同步并 **缓存到本机**，断网后可在有效期内继续使用专业版。与原有 **离线激活码** 并行，开通与续费更方便。
 
-![image](https://github.com/user-attachments/assets/71313a25-a59d-4c02-80cf-9ee6ef6a75e2)
+![image](https://cdn.jsdelivr.net/gh/asaotomo/Hx0-HawkEye@7cc2731ebe5997f2676340ba7316dd83dec6159b/legacy/71313a25-a59d-4c02-80cf-9ee6ef6a75e2.webp)
 
 ---
 
@@ -875,9 +875,9 @@ AI 任务台可注入内置 **渗透 / CTF 知识库**，也支持在高级设�
 
 支持导入 `.user.js` 油猴脚本，侧栏统一管理、一键注入；可用 AI 从流量创建或优化脚本，并与抓包、重放、敏感扫描等能力联动。人写脚本、AI 写脚本、AI 任务调度脚本三条路径打通。
 
-![image](https://github.com/user-attachments/assets/152c24a6-cf8e-41dd-a41e-641b11da5fb7)
+![image](https://cdn.jsdelivr.net/gh/asaotomo/Hx0-HawkEye@7cc2731ebe5997f2676340ba7316dd83dec6159b/legacy/152c24a6-cf8e-41dd-a41e-641b11da5fb7.webp)
 
-![e327bce7470c8582ba612072f9e9019b](https://github.com/user-attachments/assets/943ef6ca-0fb7-4047-9abf-789482b149c4)
+![e327bce7470c8582ba612072f9e9019b](https://cdn.jsdelivr.net/gh/asaotomo/Hx0-HawkEye@7cc2731ebe5997f2676340ba7316dd83dec6159b/legacy/943ef6ca-0fb7-4047-9abf-789482b149c4.webp)
 
 
 ### 2. AI 任务智能脚本调用（专业版）
@@ -903,25 +903,25 @@ AI 任务台可注入内置 **渗透 / CTF 知识库**，也支持在高级设�
 
 执行记录按时间轴展示，可展开查看工具结果；日志与报告之间可拖动调整宽度。启动前可让 AI 帮助理解任务背景，报告包含 **漏洞清单与请求 / 响应证据**，并支持加密逻辑分析和高级编解码。
 
-![7adc70c64d50d5272a58d6aec4db0c55](https://github.com/user-attachments/assets/83e16c37-e808-438b-8b01-c9be189381e1)
+![7adc70c64d50d5272a58d6aec4db0c55](https://cdn.jsdelivr.net/gh/asaotomo/Hx0-HawkEye@7cc2731ebe5997f2676340ba7316dd83dec6159b/legacy/83e16c37-e808-438b-8b01-c9be189381e1.webp)
 
 
 ### 2. Skills 知识库加厚 + AI 生成技能
 
 内置子模块扩容至 **渗透 19 + CTF 28**；主 Skill 新增 **「智能启用」** 开关；高级设置新增 **AI 生成技能**，可生成单个 Skill 或技能集合并保存为独立 Skill、内置库子模块或追加到已有导入 Skill。
 
-![image](https://github.com/user-attachments/assets/559350c7-dcbe-4552-9936-88cb0ea9b066)
+![image](https://cdn.jsdelivr.net/gh/asaotomo/Hx0-HawkEye@7cc2731ebe5997f2676340ba7316dd83dec6159b/legacy/559350c7-dcbe-4552-9936-88cb0ea9b066.webp)
 
-![3b62bafea675b0fe0e2b790e8e4e689e](https://github.com/user-attachments/assets/b00e9183-4e18-4bb1-9561-042afe4494ab)
+![3b62bafea675b0fe0e2b790e8e4e689e](https://cdn.jsdelivr.net/gh/asaotomo/Hx0-HawkEye@7cc2731ebe5997f2676340ba7316dd83dec6159b/legacy/b00e9183-4e18-4bb1-9561-042afe4494ab.webp)
 
-![cc4666c5f38a35d7174ebe3c357c2ef4](https://github.com/user-attachments/assets/e377d19c-b6c8-404c-9eb3-56e7b2c006d5)
+![cc4666c5f38a35d7174ebe3c357c2ef4](https://cdn.jsdelivr.net/gh/asaotomo/Hx0-HawkEye@7cc2731ebe5997f2676340ba7316dd83dec6159b/legacy/e377d19c-b6c8-404c-9eb3-56e7b2c006d5.webp)
 
 
 ### 3. 编解码能力补齐
 
 重放台补齐 **AES / DES / RSA / SM** 与智能套娃解码；内置页面脚本 **「智能解码助手」**（默认启用）：选中文本即尝试常见解码与哈希识别；高级 AES / 套娃仍走重放台或详情内联「加密&编码」。
 
-![e958884a06b31b7830f092368ce2931f](https://github.com/user-attachments/assets/41721abe-97fd-4eeb-a2c0-95b8bf7b20a1)
+![e958884a06b31b7830f092368ce2931f](https://cdn.jsdelivr.net/gh/asaotomo/Hx0-HawkEye@7cc2731ebe5997f2676340ba7316dd83dec6159b/legacy/41721abe-97fd-4eeb-a2c0-95b8bf7b20a1.webp)
 
 ### 4. 体验优化与问题修复
 
@@ -936,7 +936,7 @@ AI 任务台可注入内置 **渗透 / CTF 知识库**，也支持在高级设�
 
 新增面向安全工作流的 HawkEye MCP，定位类似安全专版 Playwright MCP：Codex、Cursor、LM Studio 等支持 MCP 的 Agent Host 接入 `hx0-hawkeye` 后，可由 Host 中的模型自动调用 `browser_navigate`、`browser_type`、`browser_snapshot` 以及鹰眼抓包、重放、变异、编解码、TLS、敏感信息和证据工具控制真实浏览器。本地 Server 仅监听回环地址，支持 stdio、Streamable HTTP 与 legacy SSE；用户需主动开启扩展桥接。该能力独立于扩展内 AI 任务台。
 
-![Codex、Cursor、LM Studio 等 Agent Host 通过 HawkEye MCP 自动控制浏览器](https://github.com/user-attachments/assets/ff0c2671-6559-4f38-b6f5-2a6a50c5375a)
+![Codex、Cursor、LM Studio 等 Agent Host 通过 HawkEye MCP 自动控制浏览器](https://cdn.jsdelivr.net/gh/asaotomo/Hx0-HawkEye@7cc2731ebe5997f2676340ba7316dd83dec6159b/legacy/ff0c2671-6559-4f38-b6f5-2a6a50c5375a.webp)
 
 ### 2. 浏览器级 Agent（PRO）
 
@@ -944,9 +944,9 @@ Agent 模式仅对有效试用或专业版授权开放。它以用户当前真�
 
 ![v1.0.6 浏览器级 Agent](https://github.com/user-attachments/assets/26994329-4e55-42c4-b48d-9a60153ae146)
 
-![ee4d555e47df0404083987143a76c727](https://github.com/user-attachments/assets/cb8d9460-bb90-4bc8-be5f-5ea635b95bfb)
+![ee4d555e47df0404083987143a76c727](https://cdn.jsdelivr.net/gh/asaotomo/Hx0-HawkEye@7cc2731ebe5997f2676340ba7316dd83dec6159b/legacy/cb8d9460-bb90-4bc8-be5f-5ea635b95bfb.webp)
 
-![1570653742b0ce10142f775ebe5171af](https://github.com/user-attachments/assets/ed512839-09b8-4307-a8f0-bb620fc305fb)
+![1570653742b0ce10142f775ebe5171af](https://cdn.jsdelivr.net/gh/asaotomo/Hx0-HawkEye@7cc2731ebe5997f2676340ba7316dd83dec6159b/legacy/ed512839-09b8-4307-a8f0-bb620fc305fb.webp)
 
 
 ### 3. 性能与资源占用改进
