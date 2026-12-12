@@ -3,20 +3,85 @@
 【[English](./README_EN.md) / 中文】
 
 ![](https://img.shields.io/badge/网络-无需系统代理-success)![](https://img.shields.io/badge/形态-侧栏一体化-5865F2)![](https://img.shields.io/badge/会话-同源_XHR_Fetch_WS-00A86B)![](https://img.shields.io/badge/能力-抓包_拦截-4285F4)![](https://img.shields.io/badge/能力-流量重放-blue)![](https://img.shields.io/badge/能力-微型_Fuzz-8B5CF6)![](https://img.shields.io/badge/能力-敏感信息检测-FF69B4)![](https://img.shields.io/badge/能力-暗链检测-333333)![](https://img.shields.io/badge/AI-BYOK_可选-orange)
-![](https://img.shields.io/badge/Version-1.0.7-6D28D9) ![](https://img.shields.io/badge/PRO-安全专版_MCP-7C3AED) ![](https://img.shields.io/badge/Agent-浏览器级-2563EB) ![](https://img.shields.io/badge/Release-ZIP_only-0F766E)
+![](https://img.shields.io/badge/Version-1.0.8-6D28D9) ![](https://img.shields.io/badge/PRO-安全专版_MCP-7C3AED) ![](https://img.shields.io/badge/Agent-浏览器级-2563EB) ![](https://img.shields.io/badge/Release-ZIP_only-0F766E)
 
-**1.0.7 正式版 · 看见请求，理解数据，让验证更连贯。**
+**1.0.8 更新说明**
 
-在抓包、拦截、重放与 AI 自动化的既有能力上，新增独立编解码工作台，并完善页面助手与证据工作流。Agent 同时支持多聊天并行、上下文引用、附件与文件交付。新用户可从下方完整功能介绍开始；老用户可先看 1.0.7 更新亮点与实操。
+1.0.8 带来 24 类 Fuzz 字典、数字生成与自定义字典保存、页面内 POST、执行进度及可上拉的报文阅读区；Agent 与 MCP 可按字典 ID 预览和续批。语音对话、任务气泡、生成式 UI 和模型设置同步升级。抓包、拦截、重放、147 项编解码工具与四个页面助手继续共用浏览器工作流。
 
-[1.0.7 更新亮点](#whats-new) · [完整功能介绍](#features) · [社区版 / 专业版](#editions) · [下载与安装](#install) · [三分钟上手](#quick-start) · [完整历史更新](#history)
+[1.0.8 更新亮点](#whats-new) · [完整功能介绍](#features) · [社区版 / 专业版](#editions) · [下载与安装](#install) · [三分钟上手](#quick-start) · [完整历史更新](#history)
 
-![Hx0 鹰眼 1.0.7 正式版海报](https://github.com/user-attachments/assets/80af69a5-2f1a-40cd-b02d-fbeb71605d5d)
+![Hx0 鹰眼 1.0.8 中文海报](./assets/posters/hawkeye-v1.0.8.png)
+
+[English poster](./assets/posters/hawkeye-v1.0.8-en.png) · [真实场景与样例](#real-ui)
 
 *演示数据仅用于说明操作流程。*
 
 <a id="whats-new"></a>
-## 1.0.7，更新了什么？
+## 1.0.8 更新亮点
+
+- **Fuzz 字典与生成器**：24 类内置字典覆盖敏感目录、备份配置与常见攻击探针；支持数字范围、外部导入、长期保存、选择复用和删除。
+- **Fuzz 执行与阅读**：页面内模式支持同源 JSON / XML / 文本 POST、限速和遇防护停止；工具栏显示进度，开始后收起字典，上拉分隔条可放大请求与响应。
+- **Agent / MCP / Skills**：新增 `hawkeye_fuzz_dictionary`；可按字典 ID 或数字范围预览、执行和续批，MCP 完整工具集为 55 项。内置 Skill、人设、双语手册、隐私政策及 10 张引导卡同步当前能力。
+
+- **语音对话按标签页归档**。长按网页上的鹰眼悬浮球发起语音，同一个标签页持续使用同一段 Agent 对话，刷新后可接着问。新标签页首次发送会建立独立对话。关闭标签页后再打开同一网址，也会建立新对话。
+- **任务气泡显示当前状态和动作**。工具运行时显示「当前步骤」，分析结果时保留「最近操作」。标题截断时可悬停查看全文。结果气泡打开时可再次长按录音，取消后恢复原结果。
+- **朗读期间可以手动滚动**。手动上下滚动后，画面停止跟随本次朗读，音频和文字高亮继续。
+- **生成式 UI**。高级设置中默认开启。Agent 可将多项对比、清单和指标显示为可交互卡片。关闭后，新回复使用 Markdown，历史卡片显示为文字列表并保留详情。
+- **模型设置与页面助手**。更新内置模型候选，把「获取可用模型」放在模型选择框下方。DeepSeek 辅助能力关闭时折叠相关设置。智能解码助手仅在选区具备明确编码特征、且本地解码得到可读结果时自动弹出。
+
+安装步骤见[下载与安装](#install)。扩展内「用户手册」提供中英文操作说明。
+
+<a id="real-ui"></a>
+### 1.0.8 真实界面：典型场景与样例
+
+以下图片来自实际运行的 **1.0.8 混淆扩展**，使用隔离浏览器、本机演示接口、虚构账号与演示模型回复。Fuzz 结果来自真实本地请求；Agent 字典预览实际调用工具。图片不包含个人账号、密钥、真实站点漏洞或用户业务数据。
+
+#### 场景 1：数字 ID 枚举与字典复用
+
+**输入**：起始 `1`、结束 `1000`、步长 `1`。**操作**：一键生成数字；也可从 24 类内置字典选择，或将外部字典导入并保存。**结果**：当前注入点得到 1000 条数据；保存的字典下次可直接选择，也可删除。
+
+![数字范围、内置字典和已保存的用户字典](./assets/screenshots/v1.0.8/fuzz-dictionaries.png)
+
+**执行样例**：本地 JSON POST，限本轮 36 条变异请求，另加 1 条基线。工具栏显示执行进度，开始后字典自动折叠；选中结果，再向上拖动分隔条放大请求与响应。此样例用状态码差异演示结果阅读，不代表发现漏洞。
+
+![本地 POST Fuzz 执行进度](./assets/screenshots/v1.0.8/fuzz-progress.png)
+
+<details><summary>查看实际 POST 报文与上拉后的阅读区域</summary>
+
+![请求、响应和可上拉的报文阅读区域](./assets/screenshots/v1.0.8/fuzz-packets.png)
+
+</details>
+
+#### 场景 2：两个注入点分别配置数据
+
+**输入**：2 个虚构用户名 × 3 个演示密码。**操作**：对本机登录演示接口选择「全部组合」，执行上限为 6。**结果**：6 条组合加 1 条基线；固定演示组合返回 200，其余返回 401。可直接核对每一行的替换值和响应正文。
+
+![双注入点 2×3 组合与本地演示结果](./assets/screenshots/v1.0.8/fuzz-two-point-example.png)
+
+#### 场景 3：让 Agent 按字典 ID 预览测试计划
+
+**输入**：「查询路径字典，使用字典 ID 预览 3 项本地 Fuzz 计划，不发送请求。」**操作**：Agent 调用 `hawkeye_fuzz_dictionary` 查询，再调用 `hawkeye_fuzz_run` 的 `dry_run`。**结果**：展示 `sensitive_dirs` 的 3 条计划；本次预览不向目标派发请求。MCP 客户端可使用同一组工具；执行时需指定授权目标与数量上限。
+
+![Agent 实际查询字典并预览 Fuzz 计划](./assets/screenshots/v1.0.8/agent-fuzz-dictionary-preview.png)
+
+#### 场景 4：把多项结果变成可交互卡片
+
+**输入**：「用交互卡片整理 1.0.8 的功能变化，注明本地演示数据。」**结果**：真实 Agent 界面把演示回复渲染为可展开的对比卡片；关闭生成式 UI 后仍可阅读文字与详情。实际输出取决于所配置模型。
+
+![Agent 生成式 UI 对比卡片样例](./assets/screenshots/v1.0.8/agent-generative-ui.png)
+
+<details><summary>场景 5：语音设置与网页任务气泡</summary>
+
+**操作**：在 DeepSeek 辅助能力中配置语音输入、录音时静音和回复朗读；通过网页悬浮球进入语音任务。**结果**：任务完成后在气泡阅读、朗读回复，或打开同一段 Agent 对话。下图为演示任务的真实完成气泡；语音识别与生成须自行配置可用服务。
+
+![语音输入和回复朗读设置](./assets/screenshots/v1.0.8/model-voice-settings.png)
+
+![网页中的真实任务完成气泡](./assets/screenshots/v1.0.8/task-bubble.png)
+
+</details>
+
+### 1.0.7 更新记录
 
 <a id="update-20261104"></a>
 ### 2026.11/4 更新
@@ -332,7 +397,7 @@ Hex / Base64 解码支持原始字节显示和「保存为文件」。例如，�
 
 **PRO** 本地 MCP Server **1.0.15** 将真实浏览器会话、抓包、重放、分析和编解码工作台提供给支持 MCP 的客户端。支持 stdio、Streamable HTTP / SSE；Server 使用 Node.js 18 或更高版本，单文件可运行。
 
-Server 1.0.15 的默认完整工具集为 **54 项**，可按需选择启用的工具。测试授权可精确到主机与端口；可使用自定义 Fuzz 数据，并通过返回的记录编号查看重放 / Fuzz 的历史响应。拦截的请求与响应是两个阶段，放行请求后应继续检查响应队列。操作方法见扩展内手册 §3.1。
+Server 1.0.15 的默认完整工具集为 **55 项**，可按需选择启用的工具。测试授权可精确到主机与端口；可使用自定义 Fuzz 数据，并通过返回的记录编号查看重放 / Fuzz 的历史响应。拦截的请求与响应是两个阶段，放行请求后应继续检查响应队列。操作方法见扩展内手册 §3.1。
 
 
 1. 在插件「基础设置」打开「鹰眼浏览器自动化 MCP」。
@@ -362,11 +427,17 @@ Agent、AI 任务和 MCP 均可使用工具查询、组合配方、比对、码�
 
 ### 3.11 版本介绍与更新提醒
 
-首次安装或升级后，可通过特性介绍了解主要功能与使用入口；看完即可开始使用，也可随时关闭。13 张卡片的前四张介绍联网搜索、后台托管、操作演示与 MCP 1.0.15；中英文手册同步说明场景建议的开关、推荐依据、缓存、刷新与降级行为。
+首次安装或升级后，可通过特性介绍了解主要功能与使用入口；看完即可开始使用，也可随时关闭。1.0.8 的 10 张中英文卡片介绍语音对话、任务气泡、朗读、生成式 UI、模型设置、智能解码、智能分流、MCP 只读观察，以及 Fuzz 字典与自动化。脚本 AI 创建与优化、内置 Skills 和人设也已同步当前能力范围；中英文手册提供对应入口和使用条件。
+
+Agent 读取页面时区分可见正文、隐藏 DOM 文本和当前 DOM 标记（`browser_read_text` 的 `visible` / `dom` / `html` 模式）；显式选择器无匹配会明确失败。重复内容与重复请求分别判定，先自动审阅证据并调整策略，后续仍空转才暂停，避免因多次读取相同正文提前中断。
+
+有新进展的 Agent 长任务会保存检查点并自动衔接，不要求反复说“继续”；有效短报告、备用报告和已生成附件可直接交付。保留真实权限/材料/范围问题与用户暂停，失败写操作先核验，续跑保持原任务页。
+
+智能分流改善了 Firefox 直连回退、页面加载时序与手动测速的配合；配置变化或用户离开原页面后，不再重载旧页面。
 
 网络可用时，每日至少尝试一次官方 GitHub 更新检查；离线或内网无法访问时安静跳过，不影响本地使用。发现新版本后，在页脚版本号上方显示红点，点击可访问官方项目页。
 
-更新提醒依据**当前浏览器对应的官方 ZIP 与发布说明中的构建标识**。同为 1.0.7 的旧构建也能在下一次联网检查后显示红点；安装匹配的新构建后红点消失。当天已有检查缓存时可能次日生效，不会自动下载安装。
+更新提醒依据**当前浏览器对应的官方 ZIP 与发布说明中的构建标识**。同为 1.0.8 的旧构建也能在下一次联网检查后显示红点；安装匹配的新构建后红点消失。当天已有检查缓存时可能次日生效，不会自动下载安装。
 
 ---
 
@@ -395,7 +466,7 @@ Hx0 鹰眼当前采用 **社区版 / 专业版 / 首次 30 分钟试用专业版
 | **加密逻辑智能分析（1.0.1 新增）** | ❌ | ✅ | 结合当前请求上下文与同页 JS / HTML 线索，辅助判断编码、摘要、签名或混合加密链路 |
 | 页面内重放、页面内 Fuzz、**HTTP / WebSocket 微型 Fuzz**、标记注入点 | ❌ | ✅ | 适合动态页、WAF、实时信道与高频参数试探 |
 | 切换请求方法、目标域名切换 | ❌ | ✅ | 适合多环境联调与验证 |
-| **智能代理分流器（1.0.1 新增，1.0.6 起社区版开放）** | ✅ | ✅ | 位于基础设置页“抓包类型 / 后缀”下方，可按站点规则将命中请求转发到 Burp、Yakit 或其他上游代理，未命中请求保持原网络路径；Firefox 版额外支持“兼容模式 / 接管模式” |
+| **智能代理分流器（1.0.1 新增，1.0.6 起社区版开放）** | ✅ | ✅ | 位于基础设置页“抓包类型 / 后缀”下方，可按站点规则将命中请求转发到 Burp、Yakit 或其他上游代理，未命中请求保持原网络路径；可切换智能路由，对比直连与已保存代理的可达性及响应时间，测速缓存 10 分钟，过期后台复测 |
 | **鹰眼浏览器自动化 MCP（1.0.6）** | ❌ | ✅ | 本地 Server 1.0.15；通过真实浏览器会话调用抓包、拦截、重放、分析及证据工具 |
 | **浏览器级 Agent / Agent 模式（1.0.6）** | ❌ | ✅ | 有效试用或专业版可用；支持聊天调整扩展配置、执行工具、任务进度恢复；跨会话摘要记忆默认关闭 |
 | AI 分析设置、AI 结果分析、AI 分析、AI 生成用例 | ❌ | ✅ | AI 能力统一归于专业版 |
@@ -482,25 +553,27 @@ Hx0 鹰眼当前采用 **社区版 / 专业版 / 首次 30 分钟试用专业版
 ---
 
 <a id="install"></a>
-## 七、离线安装（v1.0.7 · ZIP only）
+## 七、离线安装（v1.0.8 · ZIP only）
 
-| 浏览器 | 1.0.7 正式版安装包 |
+| 浏览器 | 1.0.8 正式版安装包 |
 | --- | --- |
-| Chrome / Chromium | [下载 Chrome ZIP](./Hx0-HawkEye-Chrome-V1.0.7-Official.Release.zip) |
-| Firefox | [下载 Firefox ZIP](./Hx0-HawkEye-Firefox-V1.0.7-Official.Release.zip) |
+| Chrome / Chromium | [下载 Chrome ZIP](./Hx0-HawkEye-Chrome-V1.0.8-Official.Release.zip) |
+| Firefox | [下载 Firefox ZIP](./Hx0-HawkEye-Firefox-V1.0.8-Official.Release.zip) |
 
 [SHA-256 校验值](./SHA256SUMS) · [官方项目](https://github.com/asaotomo/Hx0-HawkEye) · [官网](https://www.hx0.store/products/hawkeye)
 
+[独立下载可读 MCP Server 1.0.15](./hawkeye-mcp-server.mjs)（ZIP 内也已附带；可选 Node.js 组件）。
+
 请只从本仓库 [Releases](https://github.com/asaotomo/Hx0-HawkEye/releases) 下载与浏览器对应的正式包：
 
-- `Hx0-HawkEye-Chrome-V1.0.7-Official.Release.zip`
-- `Hx0-HawkEye-Firefox-V1.0.7-Official.Release.zip`
+- `Hx0-HawkEye-Chrome-V1.0.8-Official.Release.zip`
+- `Hx0-HawkEye-Firefox-V1.0.8-Official.Release.zip`
 
 校验值（SHA-256）：
 
 ```text
-ecb6e1f66b1714042cefbe0e5c3e7395bf26e008769cdc21ae58b34f7b0b2de3  Hx0-HawkEye-Chrome-V1.0.7-Official.Release.zip
-1410ebfedfd778d71aeb509b1bcb2b76ff1a5b77f7a8a281b8a8b6d2707f37de  Hx0-HawkEye-Firefox-V1.0.7-Official.Release.zip
+3d9350a1b1e397cca7cf22b30d17174b4c7ad8cf2456bee6e5af056ba32efdbe  Hx0-HawkEye-Chrome-V1.0.8-Official.Release.zip
+5d734b11ab1ea906ce2492053df9a3e5de7dfce5cd9c048052721ac29f7ddd73  Hx0-HawkEye-Firefox-V1.0.8-Official.Release.zip
 ```
 
 本版提供 **Chrome 与 Firefox 两份 ZIP 安装包**。Chrome / Edge 解压后加载，普通 Firefox 使用临时安装；希望 Firefox 重启后仍保留扩展，可按下方 Developer Edition 教程操作。
@@ -528,7 +601,7 @@ ecb6e1f66b1714042cefbe0e5c3e7395bf26e008769cdc21ae58b34f7b0b2de3  Hx0-HawkEye-Ch
 
 ![Chrome 扩展管理页：开启开发者模式后，点击加载未打包的扩展程序](https://github.com/user-attachments/assets/b43bc41c-edc3-4240-8948-0c098ed4e63f)
 
-完成后应看到 **Hx0鹰眼 · 1.0.7** 卡片，并保持右下角启用开关打开。按钮位置可参照 [Chrome 官方安装说明](https://developer.chrome.com/docs/extensions/get-started/tutorial/hello-world)。
+完成后应看到 **Hx0鹰眼 · 1.0.8** 卡片，并保持右下角启用开关打开。按钮位置可参照 [Chrome 官方安装说明](https://developer.chrome.com/docs/extensions/get-started/tutorial/hello-world)。
 
 
 升级时先从旧版导出需要保留的数据，关闭相关侧栏；用新包内容替换原固定目录，再回到扩展管理页点击**重新加载**。不要同时加载两个不同目录的 HawkEye，以免产生不同扩展 ID 和相互独立的本地数据。
@@ -551,10 +624,10 @@ ecb6e1f66b1714042cefbe0e5c3e7395bf26e008769cdc21ae58b34f7b0b2de3  Hx0-HawkEye-Ch
 如果希望**重启浏览器后仍保持安装**，可使用 [Firefox Developer Edition 官方下载](https://www.mozilla.org/firefox/developer/)。Mozilla 允许该版本安装未签名扩展；需设置签名选项，并通过附加组件管理页安装。[Mozilla 签名说明](https://extensionworkshop.com/documentation/publish/signing-and-distribution-overview/)
 
 1. 安装并启动 **Firefox Developer Edition**。菜单「帮助 → 关于 Firefox」中确认版本名称；普通正式版不适用下面的未签名持久安装方式。
-2. 下载本文的 **Firefox 正式 ZIP**，核对 SHA-256。复制一份，将文件后缀从 `.zip` 改成 `.xpi`，例如 `Hx0-HawkEye-Firefox-V1.0.7-Official.Release.xpi`。**不用解压，也不用重新压缩**；XPI 本身就是 ZIP 格式，改名后文件内容和摘要不变。Windows 先在资源管理器打开「查看 → 显示 → 文件扩展名」，避免得到 `.xpi.zip`。[Mozilla 打包说明](https://extensionworkshop.com/documentation/publish/package-your-extension/)
+2. 下载本文的 **Firefox 正式 ZIP**，核对 SHA-256。复制一份，将文件后缀从 `.zip` 改成 `.xpi`，例如 `Hx0-HawkEye-Firefox-V1.0.8-Official.Release.xpi`。**不用解压，也不用重新压缩**；XPI 本身就是 ZIP 格式，改名后文件内容和摘要不变。Windows 先在资源管理器打开「查看 → 显示 → 文件扩展名」，避免得到 `.xpi.zip`。[Mozilla 打包说明](https://extensionworkshop.com/documentation/publish/package-your-extension/)
 3. 在 Developer Edition 地址栏输入 `about:config`，阅读并确认浏览器提示，搜索 `xpinstall.signatures.required`，将值设为 **false**。这会关闭该浏览器配置中的扩展签名校验；请只安装可信、已核对校验值的包。
 4. 打开 `about:addons` →「扩展」→ 齿轮菜单 →「**从文件安装附加组件 / Install Add-on From File**」，选择刚改名的 `.xpi`，确认安装及所需权限。**不要走 `about:debugging` 的临时载入入口**，也不要选择 `manifest.json`。
-5. 在扩展列表确认 **Hx0鹰眼 1.0.7** 已启用，关闭并重新启动 Developer Edition，再确认扩展仍在，并打开弹窗/侧栏。重启保留才是持久安装验证。
+5. 在扩展列表确认 **Hx0鹰眼 1.0.8** 已启用，关闭并重新启动 Developer Edition，再确认扩展仍在，并打开弹窗/侧栏。重启保留才是持久安装验证。
 6. 后续升级使用同一扩展 ID 的新版包，按上述从文件安装流程确认更新，再刷新已经打开的网页。临时安装、普通 Firefox 和 Developer Edition 的配置文件可能不同；迁移前请导出重要数据。
 
 ![官方 Developer Edition 重启后，HawkEye 仍在已启用扩展列表](https://github.com/user-attachments/assets/dffb31b6-d1b3-42a5-85cf-858c094f2c6c)
@@ -656,7 +729,7 @@ Windows 可用 `Get-FileHash -Algorithm SHA256` 计算 ZIP 摘要，并与校验
 <a id="history"></a>
 ## 十三、1.0.1 更新日志
 
-> 以下按版本介绍早期功能与更新，历史截图对应当时界面；当前操作和版本权益以本页 1.0.7 说明为准。
+> 以下按版本介绍早期功能与更新，历史截图对应当时界面；当前操作和版本权益以本页 1.0.8 说明为准。
 
 本次 `V1.0.1` 主要围绕两项专业版能力完善：
 
@@ -883,7 +956,13 @@ Agent 模式仅对有效试用或专业版授权开放。它以用户当前真�
 
 ---
 
-## 十九、1.0.7 更新日志
+## 十九、版本更新日志
+
+### 1.0.8 · 2026-12-12
+
+语音对话与任务气泡、生成式 UI、模型适配、智能分流、Fuzz 字典与报文阅读、Agent / MCP 字典工具一起作为 1.0.8 发布。参见[本版亮点](#whats-new)与[真实场景](#real-ui)。扩展自有 JavaScript 为混淆版本，配套 MCP Server 1.0.15 保持可读。
+
+### 1.0.7
 
 - **独立编解码工作台**：147 项工具、最多 16 步配方；基础数据处理与高级参数化操作统一入口。
 - **智能解码与实用数据工具**：多层路径、本地核验 AI 建议、摩尔斯标点、文本 / JSON 比对、二进制文件还原、IP 与二维码 / 条形码。
@@ -894,5 +973,4 @@ Agent 模式仅对有效试用或专业版授权开放。它以用户当前真�
 
 详细操作见上方 [1.0.7 图文实操](#features) 与 [快速上手](#quick-start)。1.0.1–1.0.6 更新日志见本页，也可下载 [独立历史归档](./CHANGELOG_ARCHIVE.md)。
 
-<!-- HX0_BUILD_INFO {"schema":1,"builds":{"Chrome":{"version":"1.0.7","platform":"Chrome","buildId":"26b3770f8c52103abdf374d84f0a2ef648514b041d06edb39609be32a820f5ee","builtAt":"2026-11-04T05:58:44.585Z"},"Firefox":{"version":"1.0.7","platform":"Firefox","buildId":"fc97421a0feceb39a5b53f2f215fd4337842c4ce69ce47ab195d1cc55825a31f","builtAt":"2026-11-04T05:58:44.568Z"}}} -->
-
+<!-- HX0_BUILD_INFO {"schema":1,"builds":{"Chrome":{"version":"1.0.8","platform":"Chrome","buildId":"3e9956d4c13ce0b9328e533f64a650e9783f28aca6b4137d5c7ddbcf95216793","builtAt":"2026-12-12T00:34:31.299Z"},"Firefox":{"version":"1.0.8","platform":"Firefox","buildId":"8bc873bee77f77e7347d65c9b26c270f5d1fd9da4ebabdc8fcd370d59d9f0e9e","builtAt":"2026-12-12T00:34:31.299Z"}}} -->

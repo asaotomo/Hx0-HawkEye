@@ -6,20 +6,85 @@
 
 ![](https://img.shields.io/badge/Network-No_system_proxy-success)  ![](https://img.shields.io/badge/UI-Sidebar_integrated-5865F2)  ![](https://img.shields.io/badge/Session-Same_origin_XHR_Fetch_WS-00A86B)  ![](https://img.shields.io/badge/Capture-Intercept-4285F4)  ![](https://img.shields.io/badge/Capability-Traffic_replay-blue)  ![](https://img.shields.io/badge/Capability-Micro_Fuzz-8B5CF6)  ![](https://img.shields.io/badge/Capability-Sensitive_data-FF69B4)  ![](https://img.shields.io/badge/Capability-Dark_link_scan-333333)  ![](https://img.shields.io/badge/AI-BYOK_optional-orange)
 
-![](https://img.shields.io/badge/Version-1.0.7-6D28D9) ![](https://img.shields.io/badge/PRO-Security_MCP-7C3AED) ![](https://img.shields.io/badge/Agent-Browser_level-2563EB) ![](https://img.shields.io/badge/Release-ZIP_only-0F766E)
+![](https://img.shields.io/badge/Version-1.0.8-6D28D9) ![](https://img.shields.io/badge/PRO-Security_MCP-7C3AED) ![](https://img.shields.io/badge/Agent-Browser_level-2563EB) ![](https://img.shields.io/badge/Release-ZIP_only-0F766E)
 
-**1.0.7 official release · Inspect requests. Understand data. Keep verification connected.**
+**1.0.8 release notes**
 
-Built on capture, intercept, replay and AI automation, this release adds an independent codec workbench and refines page assistants and evidence workflows. Agent also supports concurrent chats, context references, attachments and file delivery. New users can explore the complete feature overview below; existing users can start with the 1.0.7 highlights and walkthroughs.
+Version 1.0.8 adds 24 Fuzz dictionaries, number generation, persistent custom dictionaries, in-page POST, progress and a draggable packet reader. Agent and MCP can preview by dictionary ID and continue bounded batches. Voice chats, task bubbles, Generative UI and model settings also improve. Capture, interception, replay, 147 codec operations and four page assistants remain part of the same browser workflow.
 
-[1.0.7 highlights](#whats-new) · [All features](#features) · [Community / PRO](#editions) · [Download and install](#install) · [Quick start](#quick-start) · [Full release history](#history)
+[1.0.8 highlights](#whats-new) · [All features](#features) · [Community / PRO](#editions) · [Download and install](#install) · [Quick start](#quick-start) · [Full release history](#history)
 
-![Hx0 HawkEye 1.0.7 release poster](https://github.com/user-attachments/assets/c8a626d3-47ce-4d36-b656-1fe96292dc49)
+![Hx0 HawkEye 1.0.8 English poster](./assets/posters/hawkeye-v1.0.8-en.png)
+
+[中文海报](./assets/posters/hawkeye-v1.0.8.png) · [Real scenarios and examples](#real-ui)
 
 *Sample data illustrates the workflow.*
 
 <a id="whats-new"></a>
-## What's new in 1.0.7?
+## What's new in 1.0.8?
+
+- **Fuzz dictionaries and generators**: 24 builtin categories cover sensitive paths, backup/configuration files and common attack probes. Generate number ranges, import and save custom dictionaries, reuse them later, or delete them.
+- **Fuzz execution and packet reading**: in-page mode supports same-origin JSON / XML / text POST, throttling and defense stops. Track progress, collapse dictionary controls on start, and drag the divider upward to enlarge packet details.
+- **Agent / MCP / Skills**: new `hawkeye_fuzz_dictionary` tool, plus dictionary-ID/range previews, execution and batch continuation. The full MCP profile has 55 tools. Builtin Skills, personas, bilingual manuals, privacy disclosures and all 10 introduction cards reflect these capabilities.
+
+- **Voice chats follow browser tabs.** Dictation from the floating ball continues the same Agent chat in the same tab, including after a page refresh. A new tab starts its own chat on the first send. Reopening the same URL after closing a tab also starts a new chat.
+- **The task bubble shows the current state and action.** It shows Current step while a tool runs and Latest action while Agent reviews results. Hover to read a truncated title. Hold the floating ball again to record from a result bubble, or cancel to return to the previous result.
+- **Manual scrolling during playback.** Scroll up or down to suspend automatic following for the current playback. Audio and highlighting continue.
+- **Generative UI.** Enabled by default in Advanced Settings. Agent can present comparisons, checklists, and metrics as interactive cards. Turning it off uses Markdown for new replies and preserves details from existing cards in text lists.
+- **Model settings and page assistants.** The bundled model suggestions are updated, model discovery appears below the selector, and DeepSeek companion settings collapse when disabled. Smart Decode opens automatically only when the selection clearly resembles encoded text and decoding yields readable output.
+
+See [Download and install](#install) for installation steps. The in-extension user manual has Chinese and English instructions.
+
+<a id="real-ui"></a>
+### Real 1.0.8 UI: typical scenarios and examples
+
+These screenshots show the **running, obfuscated 1.0.8 extension** in an isolated browser, using local demo endpoints, fictional accounts and demo model replies. Fuzz results come from actual local requests; the Agent dictionary preview invokes the real tools. No personal accounts, keys, real-site vulnerabilities or user business data are shown.
+
+#### Scenario 1: numeric IDs and reusable dictionaries
+
+**Input:** start `1`, end `1000`, step `1`. **Action:** generate the range, select one of 24 builtin categories, or import and save a custom dictionary. **Result:** 1,000 entries for the current injection point; saved dictionaries can be selected again or deleted.
+
+![Number ranges, builtin dictionaries and a saved custom dictionary](./assets/screenshots/v1.0.8/fuzz-dictionaries.png)
+
+**Run example:** a local JSON POST with 36 mutations plus one baseline. The toolbar shows progress and dictionary controls collapse on start. Select a result and drag the divider upward to enlarge the request and response. Status differences illustrate result inspection, not a vulnerability finding.
+
+![Actual local POST Fuzz progress](./assets/screenshots/v1.0.8/fuzz-progress.png)
+
+<details><summary>Inspect the actual POST packets and enlarged reading area</summary>
+
+![Request and response after dragging the divider upward](./assets/screenshots/v1.0.8/fuzz-packets.png)
+
+</details>
+
+#### Scenario 2: independent data for two injection points
+
+**Input:** two fictional usernames × three demo passwords. **Action:** choose Cartesian combinations against an owned local login fixture, capped at six. **Result:** six cases plus one baseline. The fixed demo combination returns 200; the others return 401. Inspect the actual substituted values and response body for each row.
+
+![Two-point 2×3 combinations with synthetic local login results](./assets/screenshots/v1.0.8/fuzz-two-point-example.png)
+
+#### Scenario 3: ask Agent to preview by dictionary ID
+
+**Input:** “Find path dictionaries and preview three local Fuzz cases by dictionary ID without sending requests.” **Action:** Agent calls `hawkeye_fuzz_dictionary`, then `hawkeye_fuzz_run` with `dry_run`. **Result:** three planned entries from `sensitive_dirs`, with no requests dispatched to the target. MCP clients can use the same tools; execution needs an authorized target and a bounded case count.
+
+![Agent querying the real dictionary tool and previewing Fuzz](./assets/screenshots/v1.0.8/agent-fuzz-dictionary-preview.png)
+
+#### Scenario 4: turn multiple items into an interactive card
+
+**Input:** “Summarize the 1.0.8 changes in an interactive card and label the data as a local demonstration.” **Result:** the real Agent UI renders the demo reply as an expandable comparison card. Turning Generative UI off preserves readable text and details. Actual replies depend on the configured model.
+
+![Generative UI comparison card in Agent](./assets/screenshots/v1.0.8/agent-generative-ui.png)
+
+<details><summary>Scenario 5: voice controls and the webpage task bubble</summary>
+
+**Action:** configure dictation, tab muting during recording and reply playback in the DeepSeek companion settings; start a voice task from the floating ball. **Result:** read or play the completed reply in the bubble, or open the same Agent conversation. The image shows the real completed-task bubble with a demo reply; speech recognition and generation require your configured service.
+
+![Voice input and reply playback settings](./assets/screenshots/v1.0.8/model-voice-settings.png)
+
+![Real completed-task bubble on a webpage](./assets/screenshots/v1.0.8/task-bubble.png)
+
+</details>
+
+### 1.0.7 release history
 
 <a id="update-20261104"></a>
 ### 2026.11/4 Update
@@ -342,7 +407,7 @@ Passive full-body capture uses browser debugging APIs. Some cross-origin `no-cor
 
 **PRO** local MCP Server **1.0.15** exposes the real browser session, capture, replay, analysis and codec workbench to compatible clients. It supports stdio and Streamable HTTP / SSE. The single-file server runs with Node.js 18 or newer.
 
-Server 1.0.15 provides **54 tools**, which can be enabled as needed. Testing scope can specify both host and port. Use custom Fuzz payloads and returned record IDs to view historical replay / Fuzz responses. Request and response interception are separate stages: check the response queue after releasing a request. See §3.1 in the extension manual.
+Server 1.0.15 provides **55 tools**, which can be enabled as needed. Testing scope can specify both host and port. Use custom Fuzz payloads and returned record IDs to view historical replay / Fuzz responses. Request and response interception are separate stages: check the response queue after releasing a request. See §3.1 in the extension manual.
 
 
 1. Enable **HawkEye Browser Automation MCP** in the extension's Basic settings.
@@ -368,15 +433,21 @@ Example stdio configuration; replace the path with your actual absolute path:
 }
 ```
 
-In 1.0.7, catalog lookup, recipe execution, comparison, code generation / decoding and workbench display / export connect to Agent, AI Tasks and MCP. A third-party client's handling of tool results depends on that client's and model service's configuration. Disable the bridge when not in use.
+Catalog lookup, recipe execution, comparison, code generation / decoding and workbench display / export connect to Agent, AI Tasks and MCP. A third-party client's handling of tool results depends on that client's and model service's configuration. Disable the bridge when not in use.
 
 ### 3.11 Feature introductions and updates
 
-After installation or an upgrade, the feature tour introduces the main features and their entry points. Start using HawkEye after the tour, or close it at any time. The first four of 13 cards introduce search, background work, action demos and MCP 1.0.15. Both manuals explain the suggestion switch, recommendation context, caching, Refresh and fallback behavior.
+After installation or an upgrade, the feature tour introduces the main features and their entry points. Start using HawkEye after the tour, or close it at any time. The ten bilingual 1.0.8 cards cover voice conversations, task bubbles, read-aloud playback, Generative UI, model settings, smart decoding, smart routing, MCP read-only observation, and Fuzz dictionaries and automation. Script AI creation and optimization, built-in Skills and personas also reflect the current capabilities; both manuals explain the entry points and requirements.
+
+Agent page reads distinguish visible text, hidden DOM text and current DOM markup through `browser_read_text` modes `visible`, `dom` and `html`. Explicit selectors fail when unmatched. Repeated content and repeated requests are tracked separately; an automatic evidence review precedes a bounded pause.
+
+Productive Agent tasks save checkpoints and continue without repeated Continue prompts. Deliver valid short reports, recovered reports and generated attachments. Real permission/input/scope questions and user pause remain in effect; verify failed writes and retain the original task tab on continuation.
+
+Smart routing improves Firefox direct fallback, page-load timing and manual probes. It avoids reloading an old page after navigation or configuration changes.
 
 When the official GitHub service is reachable, the extension attempts an update check at least daily. Offline or unreachable intranet environments are skipped quietly, without interrupting local work. An available update adds a red dot above the footer version link, which opens the official project.
 
-Update notices use the **official ZIP for your browser and the build identity in the release notes**. Older builds of the same 1.0.7 version show a red dot after the next online check; installing the matching build clears it. An existing daily-check cache can defer detection until the next day. Updates are not installed automatically.
+Update notices use the **official ZIP for your browser and the build identity in the release notes**. Older builds of the same 1.0.8 version show a red dot after the next online check; installing the matching build clears it. An existing daily-check cache can defer detection until the next day. Updates are not installed automatically.
 
 ---
 
@@ -405,7 +476,7 @@ Hx0 HawkEye currently uses a three-state model: **Community**, **Pro**, and a **
 | **Intelligent Encryption Logic Analysis (Added in v1.0.1)**                                                       | ❌                 | ✅                    | Combines request context with related JS / HTML clues to help identify encoding, hashing, signatures, or hybrid encryption workflows                                                                                                                                                                                   |
 | In-Page Replay, In-Page Fuzzing, **HTTP / WebSocket Micro Fuzz**, Injection Point Marking                                           | ❌                 | ✅                    | Suitable for dynamic pages, WAF testing, real-time channels, and high-frequency parameter probing                                                                                                                                                                                                                                   |
 | Switch HTTP Method, Switch Target Domain                                                                          | ❌                 | ✅                    | Useful for multi-environment debugging and verification                                                                                                                                                                                                                                                                |
-| **Intelligent Proxy Router (v1.0.1; Community since v1.0.6)**                                                     | ✅                 | ✅                    | Located below “Capture Type / Suffix” in Settings. Requests matching site rules can be automatically forwarded to upstream proxies such as Burp Suite or Yakit, while unmatched traffic continues using the original network path. The Firefox version additionally supports “Compatibility Mode” and “Takeover Mode”. |
+| **Intelligent Proxy Router (v1.0.1; Community since v1.0.6)**                                                     | ✅                 | ✅                    | Located below “Capture Type / Suffix” in Settings. Requests matching site rules can be automatically forwarded to upstream proxies such as Burp Suite or Yakit, while unmatched traffic continues using the original network path. Smart Routing compares direct access and saved proxies for reachability and response time, with a ten-minute measurement cache and background refresh. |
 | **HawkEye Browser Automation MCP (v1.0.6)**                                                                        | ❌                 | ✅                    | Local Server 1.0.15 uses the real browser session for capture, intercept, replay, analysis, and evidence tools |
 | **Browser-level Agent / Agent Mode (v1.0.6)**                                                                      | ❌                 | ✅                    | Available during an active trial or with Pro; chat can change extension settings and use tools, with task progress recovery; cross-chat summary memory is off by default |
 | AI Analysis Settings, AI Result Analysis, AI Analysis, AI Test Case Generation                                    | ❌                 | ✅                    | All AI-related capabilities are included in the Professional Edition                                                                                                                                                                                                                                                   |
@@ -492,25 +563,27 @@ Compared across shape, session, workflow, and specialties: **Hx0 HawkEye**, **Bu
 ---
 
 <a id="install"></a>
-## 7. Offline install (v1.0.7 · ZIP only)
+## 7. Offline install (v1.0.8 · ZIP only)
 
-| Browser | 1.0.7 official package |
+| Browser | 1.0.8 official package |
 | --- | --- |
-| Chrome / Chromium | [Download Chrome ZIP](./Hx0-HawkEye-Chrome-V1.0.7-Official.Release.zip) |
-| Firefox | [Download Firefox ZIP](./Hx0-HawkEye-Firefox-V1.0.7-Official.Release.zip) |
+| Chrome / Chromium | [Download Chrome ZIP](./Hx0-HawkEye-Chrome-V1.0.8-Official.Release.zip) |
+| Firefox | [Download Firefox ZIP](./Hx0-HawkEye-Firefox-V1.0.8-Official.Release.zip) |
 
 [SHA-256 checksums](./SHA256SUMS) · [Official repository](https://github.com/asaotomo/Hx0-HawkEye) · [Product website](https://www.hx0.store/products/hawkeye)
 
+[Download readable MCP Server 1.0.15](./hawkeye-mcp-server.mjs) (also bundled in each ZIP; optional Node.js component).
+
 Download exactly one official package for your browser from [GitHub Releases](https://github.com/asaotomo/Hx0-HawkEye/releases):
 
-- `Hx0-HawkEye-Chrome-V1.0.7-Official.Release.zip`
-- `Hx0-HawkEye-Firefox-V1.0.7-Official.Release.zip`
+- `Hx0-HawkEye-Chrome-V1.0.8-Official.Release.zip`
+- `Hx0-HawkEye-Firefox-V1.0.8-Official.Release.zip`
 
 Checksums (SHA-256):
 
 ```text
-ecb6e1f66b1714042cefbe0e5c3e7395bf26e008769cdc21ae58b34f7b0b2de3  Hx0-HawkEye-Chrome-V1.0.7-Official.Release.zip
-1410ebfedfd778d71aeb509b1bcb2b76ff1a5b77f7a8a281b8a8b6d2707f37de  Hx0-HawkEye-Firefox-V1.0.7-Official.Release.zip
+3d9350a1b1e397cca7cf22b30d17174b4c7ad8cf2456bee6e5af056ba32efdbe  Hx0-HawkEye-Chrome-V1.0.8-Official.Release.zip
+5d734b11ab1ea906ce2492053df9a3e5de7dfce5cd9c048052721ac29f7ddd73  Hx0-HawkEye-Firefox-V1.0.8-Official.Release.zip
 ```
 
 This release provides **two ZIP packages: Chrome and Firefox**. Extract and load the Chrome package in Chrome / Edge, or load the Firefox package temporarily. For a Firefox installation that survives restarts, follow the Developer Edition guide below.
@@ -538,7 +611,7 @@ Choose the instructions for your browser below. The Firefox temporary-install fi
 
 ![Chrome extension manager: Developer mode and Load unpacked](https://github.com/user-attachments/assets/b43bc41c-edc3-4240-8948-0c098ed4e63f)
 
-The installed card should show **Hx0 HawkEye · 1.0.7** with its switch enabled. See the [official Chrome instructions](https://developer.chrome.com/docs/extensions/get-started/tutorial/hello-world) for the equivalent controls.
+The installed card should show **Hx0 HawkEye · 1.0.8** with its switch enabled. See the [official Chrome instructions](https://developer.chrome.com/docs/extensions/get-started/tutorial/hello-world) for the equivalent controls.
 
 
 Before upgrading, export anything important and close HawkEye sidebars. Replace the old fixed-folder contents with the new release, then click **Reload** on the extensions page. Do not load two HawkEye directories at once; different extension IDs keep separate local data.
@@ -561,10 +634,10 @@ After selecting `manifest.json`, HawkEye appears under temporary extensions. Rel
 For an installation that **survives browser restarts**, use [Firefox Developer Edition](https://www.mozilla.org/firefox/developer/). Mozilla permits unsigned extensions in this edition after changing the signature preference. [Mozilla signing guidance](https://extensionworkshop.com/documentation/publish/signing-and-distribution-overview/)
 
 1. Install and launch **Firefox Developer Edition**. Confirm the edition under Help → About Firefox. This unsigned persistent-install method does not apply to regular release Firefox.
-2. Download the **Firefox official ZIP** above and verify its SHA-256. Make a copy and change `.zip` to `.xpi`, for example `Hx0-HawkEye-Firefox-V1.0.7-Official.Release.xpi`. **Do not extract or re-compress it.** XPI uses ZIP format; renaming keeps its bytes and checksum unchanged. On Windows, enable View → Show → File name extensions first to avoid `.xpi.zip`. [Mozilla packaging guidance](https://extensionworkshop.com/documentation/publish/package-your-extension/)
+2. Download the **Firefox official ZIP** above and verify its SHA-256. Make a copy and change `.zip` to `.xpi`, for example `Hx0-HawkEye-Firefox-V1.0.8-Official.Release.xpi`. **Do not extract or re-compress it.** XPI uses ZIP format; renaming keeps its bytes and checksum unchanged. On Windows, enable View → Show → File name extensions first to avoid `.xpi.zip`. [Mozilla packaging guidance](https://extensionworkshop.com/documentation/publish/package-your-extension/)
 3. Open `about:config` in Developer Edition, read and accept the browser notice, find `xpinstall.signatures.required`, and set it to **false**. This disables extension-signature enforcement in that browser profile; install only trusted packages whose checksums you have verified.
 4. Open `about:addons` → Extensions → gear menu → **Install Add-on From File**, select the renamed `.xpi`, and confirm installation and permissions. Use this file-install path rather than the temporary `about:debugging` path; do not select `manifest.json` here.
-5. Verify that **Hx0 HawkEye 1.0.7** is enabled. Quit and restart Developer Edition, then verify it remains installed and opens its popup/sidebar.
+5. Verify that **Hx0 HawkEye 1.0.8** is enabled. Quit and restart Developer Edition, then verify it remains installed and opens its popup/sidebar.
 6. To upgrade, install the new package with the same add-on ID through the file-install flow, confirm the update, and reload existing web pages. Temporary installs and different Firefox editions/profiles may keep separate data; export important data before migrating.
 
 ![Official Developer Edition: HawkEye remains enabled after restart](https://github.com/user-attachments/assets/dffb31b6-d1b3-42a5-85cf-858c094f2c6c)
@@ -608,7 +681,7 @@ For positioning: [Playwright MCP](https://github.com/microsoft/playwright-mcp) f
 2. **Process some data:** open Codec and try Base64 decoding or the SM3 → Base64 recipe above. Copy and check the result.
 3. **Add AI when needed:** configure the model service in Advanced settings, begin with a read-only goal, then use assistants, Agent or MCP as appropriate.
 
-The complete bilingual manual, edition comparison and User Agreement / Privacy Policy are available inside the extension and updated for 1.0.7.
+The complete bilingual manual, edition comparison and User Agreement / Privacy Policy are available inside the extension and updated for 1.0.8.
 
 | Common issue | What to check |
 | --- | --- |
@@ -665,7 +738,7 @@ The authors and contributors **assume no liability** for **unauthorized testing*
 <a id="history"></a>
 ## 13. 1.0.1 Changelog
 
-> The sections below describe earlier features and updates, with screenshots of the UI at the time. Follow the v1.0.7 guidance on this page for current controls and edition boundaries.
+> The sections below describe earlier features and updates, with screenshots of the UI at the time. Follow the v1.0.8 guidance on this page for current controls and edition boundaries.
 
 This `1.0.1` update primarily focuses on the enhancement of two professional edition capabilities:
 
@@ -884,7 +957,13 @@ Smart Proxy Router, Full Deep Search, and Sensitive Information Matching (built-
 
 ---
 
-## 19. 1.0.7 changelog
+## 19. Release history
+
+### 1.0.8 · 2026-12-12
+
+Voice chats and task bubbles, Generative UI, model support, smart routing, Fuzz dictionaries and packet reading, and Agent / MCP dictionary tools ship together in 1.0.8. See [highlights](#whats-new) and [real scenarios](#real-ui). Extension-owned JavaScript is obfuscated; MCP Server 1.0.15 remains readable.
+
+### 1.0.7
 
 - **Independent codec workbench:** 147 operation entries and recipes of up to 16 steps, with one workspace for basic data processing and advanced parameterized operations.
 - **Smart decoding and practical data tools:** multi-layer paths, locally verified AI suggestions, Morse punctuation, text / JSON comparison, binary-file recovery, IP and QR / barcode tools.
@@ -895,5 +974,4 @@ Smart Proxy Router, Full Deep Search, and Sensitive Information Matching (built-
 
 See the illustrated [feature walkthroughs](#features) and [quick start](#quick-start). The 1.0.1–1.0.6 changelogs are on this page; a [separate history archive](./CHANGELOG_ARCHIVE_EN.md) is also available.
 
-<!-- HX0_BUILD_INFO {"schema":1,"builds":{"Chrome":{"version":"1.0.7","platform":"Chrome","buildId":"26b3770f8c52103abdf374d84f0a2ef648514b041d06edb39609be32a820f5ee","builtAt":"2026-11-04T05:58:44.585Z"},"Firefox":{"version":"1.0.7","platform":"Firefox","buildId":"fc97421a0feceb39a5b53f2f215fd4337842c4ce69ce47ab195d1cc55825a31f","builtAt":"2026-11-04T05:58:44.568Z"}}} -->
-
+<!-- HX0_BUILD_INFO {"schema":1,"builds":{"Chrome":{"version":"1.0.8","platform":"Chrome","buildId":"3e9956d4c13ce0b9328e533f64a650e9783f28aca6b4137d5c7ddbcf95216793","builtAt":"2026-12-12T00:34:31.299Z"},"Firefox":{"version":"1.0.8","platform":"Firefox","buildId":"8bc873bee77f77e7347d65c9b26c270f5d1fd9da4ebabdc8fcd370d59d9f0e9e","builtAt":"2026-12-12T00:34:31.299Z"}}} -->
