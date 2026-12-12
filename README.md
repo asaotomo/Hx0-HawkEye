@@ -35,7 +35,7 @@
 <a id="real-ui"></a>
 ### 1.0.8 真实界面：典型场景与样例
 
-以下图片来自实际运行的 **1.0.8 混淆扩展**，使用隔离浏览器、本机演示接口、虚构账号与演示模型回复。Fuzz 结果来自真实本地请求；Agent 字典预览实际调用工具。图片不包含个人账号、密钥、真实站点漏洞或用户业务数据。
+下方 Fuzz、字典预览与对比卡片截图来自实际运行的 **1.0.8 混淆扩展**，使用隔离浏览器、本机演示接口、虚构账号与演示模型回复；Fuzz 结果来自真实本地请求，Agent 字典预览实际调用工具。隔离演示未使用个人账号、密钥或业务数据；语音场景另有用户提供的实际浏览器截图，已单独标注。
 
 #### 场景 1：数字 ID 枚举与字典复用
 
@@ -71,7 +71,21 @@
 
 ![Agent 生成式 UI 对比卡片样例](https://raw.githubusercontent.com/asaotomo/Hx0-HawkEye/v1.0.8/assets/screenshots/v1.0.8/agent-generative-ui.png)
 
-<details><summary>场景 5：语音设置与网页任务气泡</summary>
+#### 场景 5：语音输入 → 网页任务气泡 → 朗读与 Agent 联动
+
+下面两张为用户提供的**实际浏览器操作截图**，展示从鹰眼悬浮球发起语音任务后的执行与结果阅读。网页内容与模型回复反映截图当时的会话，不作为当前新闻或模型准确性的证明。
+
+**第一步：在当前网页内查看执行状态。** 长按鹰眼悬浮球录音、识别并发送任务后，气泡显示运行状态、已执行步数与最近操作；可暂停任务或打开 Agent 悬浮窗。图中为「正在分析结果」，最近操作是 `browser_read_text`。
+
+[![语音任务在网页内显示执行进度与最近操作](https://raw.githubusercontent.com/asaotomo/Hx0-HawkEye/44b5da913921959082455d65bbb34c48f8d319e8/v1.0.8/voice-task-progress.png)](https://raw.githubusercontent.com/asaotomo/Hx0-HawkEye/44b5da913921959082455d65bbb34c48f8d319e8/v1.0.8/voice-task-progress.png)
+
+**第二步：完成后阅读、朗读，并打开同一段 Agent 对话。** 气泡显示完成结果和播放控制；点击「打开 Agent 悬浮窗」可继续查看完整回复与交互卡片。图中同时展示「停止播放」状态、同一段回复与 Agent 窗口。
+
+[![语音任务完成后的朗读、结果气泡与 Agent 悬浮窗联动](https://raw.githubusercontent.com/asaotomo/Hx0-HawkEye/44b5da913921959082455d65bbb34c48f8d319e8/v1.0.8/voice-task-playback.png)](https://raw.githubusercontent.com/asaotomo/Hx0-HawkEye/44b5da913921959082455d65bbb34c48f8d319e8/v1.0.8/voice-task-playback.png)
+
+*语音入口为鹰眼悬浮球或 Agent 输入框的麦克风；截图中的百度「语音输入」属于网站自身功能。点击图片可查看原图。*
+
+<details><summary>查看语音设置与隔离环境中的任务气泡示例</summary>
 
 **操作**：在 DeepSeek 辅助能力中配置语音输入、录音时静音和回复朗读；通过网页悬浮球进入语音任务。**结果**：任务完成后在气泡阅读、朗读回复，或打开同一段 Agent 对话。下图为演示任务的真实完成气泡；语音识别与生成须自行配置可用服务。
 

@@ -38,7 +38,7 @@ See [Download and install](#install) for installation steps. The in-extension us
 <a id="real-ui"></a>
 ### Real 1.0.8 UI: typical scenarios and examples
 
-These screenshots show the **running, obfuscated 1.0.8 extension** in an isolated browser, using local demo endpoints, fictional accounts and demo model replies. Fuzz results come from actual local requests; the Agent dictionary preview invokes the real tools. No personal accounts, keys, real-site vulnerabilities or user business data are shown.
+The Fuzz, dictionary-preview and comparison-card screenshots show the **running, obfuscated 1.0.8 extension** in an isolated browser, using local demo endpoints, fictional accounts and demo model replies. Fuzz results come from actual local requests and the Agent dictionary preview invokes the real tools. Those isolated demos use no personal accounts, keys or business data. The voice section separately labels real browser screenshots supplied by the user.
 
 #### Scenario 1: numeric IDs and reusable dictionaries
 
@@ -74,7 +74,21 @@ These screenshots show the **running, obfuscated 1.0.8 extension** in an isolate
 
 ![Generative UI comparison card in Agent](https://raw.githubusercontent.com/asaotomo/Hx0-HawkEye/v1.0.8/assets/screenshots/v1.0.8/agent-generative-ui.png)
 
-<details><summary>Scenario 5: voice controls and the webpage task bubble</summary>
+#### Scenario 5: voice input → webpage task bubble → playback and Agent
+
+These two **real browser screenshots were supplied by the user**. They show execution and result reading after a voice task is started from HawkEye's floating ball. Webpage content and model replies belong to that captured session, rather than establishing current news or model accuracy.
+
+**Step 1: follow the task without leaving the webpage.** Hold the HawkEye floating ball to record, transcribe and send a task. The bubble shows its state, completed steps and latest action, with controls to pause or open Agent. This capture shows “Analyzing results” after `browser_read_text`.
+
+[![Voice task progress and latest browser action in the webpage bubble](https://raw.githubusercontent.com/asaotomo/Hx0-HawkEye/44b5da913921959082455d65bbb34c48f8d319e8/v1.0.8/voice-task-progress.png)](https://raw.githubusercontent.com/asaotomo/Hx0-HawkEye/44b5da913921959082455d65bbb34c48f8d319e8/v1.0.8/voice-task-progress.png)
+
+**Step 2: read or play the result and open the same Agent conversation.** After completion, the bubble exposes the reply and playback controls. **Open Agent floating window** reveals the full reply and interactive cards. The screenshot shows active playback with a Stop playback control alongside the matching Agent conversation.
+
+[![Completed voice task, active reply playback and the same Agent conversation](https://raw.githubusercontent.com/asaotomo/Hx0-HawkEye/44b5da913921959082455d65bbb34c48f8d319e8/v1.0.8/voice-task-playback.png)](https://raw.githubusercontent.com/asaotomo/Hx0-HawkEye/44b5da913921959082455d65bbb34c48f8d319e8/v1.0.8/voice-task-playback.png)
+
+*Start HawkEye voice input from its floating ball or the Agent microphone. Baidu's “Voice input” button in the screenshot belongs to the website. Click an image for its original resolution.*
+
+<details><summary>Voice settings and an isolated demo task bubble</summary>
 
 **Action:** configure dictation, tab muting during recording and reply playback in the DeepSeek companion settings; start a voice task from the floating ball. **Result:** read or play the completed reply in the bubble, or open the same Agent conversation. The image shows the real completed-task bubble with a demo reply; speech recognition and generation require your configured service.
 
