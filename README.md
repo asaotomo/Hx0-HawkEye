@@ -11,9 +11,9 @@
 
 [1.0.8 更新亮点](#whats-new) · [完整功能介绍](#features) · [社区版 / 专业版](#editions) · [下载与安装](#install) · [三分钟上手](#quick-start) · [完整历史更新](#history)
 
-![Hx0 鹰眼 1.0.8 中文海报](./assets/posters/hawkeye-v1.0.8.png)
+![Hx0 鹰眼 1.0.8 中文海报](https://raw.githubusercontent.com/asaotomo/Hx0-HawkEye/v1.0.8/assets/posters/hawkeye-v1.0.8.png)
 
-[English poster](./assets/posters/hawkeye-v1.0.8-en.png) · [真实场景与样例](#real-ui)
+[English poster](https://raw.githubusercontent.com/asaotomo/Hx0-HawkEye/v1.0.8/assets/posters/hawkeye-v1.0.8-en.png) · [真实场景与样例](#real-ui)
 
 *演示数据仅用于说明操作流程。*
 
@@ -41,15 +41,15 @@
 
 **输入**：起始 `1`、结束 `1000`、步长 `1`。**操作**：一键生成数字；也可从 24 类内置字典选择，或将外部字典导入并保存。**结果**：当前注入点得到 1000 条数据；保存的字典下次可直接选择，也可删除。
 
-![数字范围、内置字典和已保存的用户字典](./assets/screenshots/v1.0.8/fuzz-dictionaries.png)
+![数字范围、内置字典和已保存的用户字典](https://raw.githubusercontent.com/asaotomo/Hx0-HawkEye/v1.0.8/assets/screenshots/v1.0.8/fuzz-dictionaries.png)
 
 **执行样例**：本地 JSON POST，限本轮 36 条变异请求，另加 1 条基线。工具栏显示执行进度，开始后字典自动折叠；选中结果，再向上拖动分隔条放大请求与响应。此样例用状态码差异演示结果阅读，不代表发现漏洞。
 
-![本地 POST Fuzz 执行进度](./assets/screenshots/v1.0.8/fuzz-progress.png)
+![本地 POST Fuzz 执行进度](https://raw.githubusercontent.com/asaotomo/Hx0-HawkEye/v1.0.8/assets/screenshots/v1.0.8/fuzz-progress.png)
 
 <details><summary>查看实际 POST 报文与上拉后的阅读区域</summary>
 
-![请求、响应和可上拉的报文阅读区域](./assets/screenshots/v1.0.8/fuzz-packets.png)
+![请求、响应和可上拉的报文阅读区域](https://raw.githubusercontent.com/asaotomo/Hx0-HawkEye/v1.0.8/assets/screenshots/v1.0.8/fuzz-packets.png)
 
 </details>
 
@@ -57,27 +57,27 @@
 
 **输入**：2 个虚构用户名 × 3 个演示密码。**操作**：对本机登录演示接口选择「全部组合」，执行上限为 6。**结果**：6 条组合加 1 条基线；固定演示组合返回 200，其余返回 401。可直接核对每一行的替换值和响应正文。
 
-![双注入点 2×3 组合与本地演示结果](./assets/screenshots/v1.0.8/fuzz-two-point-example.png)
+![双注入点 2×3 组合与本地演示结果](https://raw.githubusercontent.com/asaotomo/Hx0-HawkEye/v1.0.8/assets/screenshots/v1.0.8/fuzz-two-point-example.png)
 
 #### 场景 3：让 Agent 按字典 ID 预览测试计划
 
 **输入**：「查询路径字典，使用字典 ID 预览 3 项本地 Fuzz 计划，不发送请求。」**操作**：Agent 调用 `hawkeye_fuzz_dictionary` 查询，再调用 `hawkeye_fuzz_run` 的 `dry_run`。**结果**：展示 `sensitive_dirs` 的 3 条计划；本次预览不向目标派发请求。MCP 客户端可使用同一组工具；执行时需指定授权目标与数量上限。
 
-![Agent 实际查询字典并预览 Fuzz 计划](./assets/screenshots/v1.0.8/agent-fuzz-dictionary-preview.png)
+![Agent 实际查询字典并预览 Fuzz 计划](https://raw.githubusercontent.com/asaotomo/Hx0-HawkEye/v1.0.8/assets/screenshots/v1.0.8/agent-fuzz-dictionary-preview.png)
 
 #### 场景 4：把多项结果变成可交互卡片
 
 **输入**：「用交互卡片整理 1.0.8 的功能变化，注明本地演示数据。」**结果**：真实 Agent 界面把演示回复渲染为可展开的对比卡片；关闭生成式 UI 后仍可阅读文字与详情。实际输出取决于所配置模型。
 
-![Agent 生成式 UI 对比卡片样例](./assets/screenshots/v1.0.8/agent-generative-ui.png)
+![Agent 生成式 UI 对比卡片样例](https://raw.githubusercontent.com/asaotomo/Hx0-HawkEye/v1.0.8/assets/screenshots/v1.0.8/agent-generative-ui.png)
 
 <details><summary>场景 5：语音设置与网页任务气泡</summary>
 
 **操作**：在 DeepSeek 辅助能力中配置语音输入、录音时静音和回复朗读；通过网页悬浮球进入语音任务。**结果**：任务完成后在气泡阅读、朗读回复，或打开同一段 Agent 对话。下图为演示任务的真实完成气泡；语音识别与生成须自行配置可用服务。
 
-![语音输入和回复朗读设置](./assets/screenshots/v1.0.8/model-voice-settings.png)
+![语音输入和回复朗读设置](https://raw.githubusercontent.com/asaotomo/Hx0-HawkEye/v1.0.8/assets/screenshots/v1.0.8/model-voice-settings.png)
 
-![网页中的真实任务完成气泡](./assets/screenshots/v1.0.8/task-bubble.png)
+![网页中的真实任务完成气泡](https://raw.githubusercontent.com/asaotomo/Hx0-HawkEye/v1.0.8/assets/screenshots/v1.0.8/task-bubble.png)
 
 </details>
 
@@ -562,7 +562,7 @@ Hx0 鹰眼当前采用 **社区版 / 专业版 / 首次 30 分钟试用专业版
 
 [SHA-256 校验值](./SHA256SUMS) · [官方项目](https://github.com/asaotomo/Hx0-HawkEye) · [官网](https://www.hx0.store/products/hawkeye)
 
-[独立下载可读 MCP Server 1.0.15](./hawkeye-mcp-server.mjs)（ZIP 内也已附带；可选 Node.js 组件）。
+MCP Server 1.0.15 已附带在安装包的 `mcp-server/` 目录内，保持可读、不混淆；也可通过扩展弹窗的「下载 MCP Server」按钮保存。
 
 请只从本仓库 [Releases](https://github.com/asaotomo/Hx0-HawkEye/releases) 下载与浏览器对应的正式包：
 

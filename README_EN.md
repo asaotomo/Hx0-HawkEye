@@ -14,9 +14,9 @@ Version 1.0.8 adds 24 Fuzz dictionaries, number generation, persistent custom di
 
 [1.0.8 highlights](#whats-new) · [All features](#features) · [Community / PRO](#editions) · [Download and install](#install) · [Quick start](#quick-start) · [Full release history](#history)
 
-![Hx0 HawkEye 1.0.8 English poster](./assets/posters/hawkeye-v1.0.8-en.png)
+![Hx0 HawkEye 1.0.8 English poster](https://raw.githubusercontent.com/asaotomo/Hx0-HawkEye/v1.0.8/assets/posters/hawkeye-v1.0.8-en.png)
 
-[中文海报](./assets/posters/hawkeye-v1.0.8.png) · [Real scenarios and examples](#real-ui)
+[中文海报](https://raw.githubusercontent.com/asaotomo/Hx0-HawkEye/v1.0.8/assets/posters/hawkeye-v1.0.8.png) · [Real scenarios and examples](#real-ui)
 
 *Sample data illustrates the workflow.*
 
@@ -44,15 +44,15 @@ These screenshots show the **running, obfuscated 1.0.8 extension** in an isolate
 
 **Input:** start `1`, end `1000`, step `1`. **Action:** generate the range, select one of 24 builtin categories, or import and save a custom dictionary. **Result:** 1,000 entries for the current injection point; saved dictionaries can be selected again or deleted.
 
-![Number ranges, builtin dictionaries and a saved custom dictionary](./assets/screenshots/v1.0.8/fuzz-dictionaries.png)
+![Number ranges, builtin dictionaries and a saved custom dictionary](https://raw.githubusercontent.com/asaotomo/Hx0-HawkEye/v1.0.8/assets/screenshots/v1.0.8/fuzz-dictionaries.png)
 
 **Run example:** a local JSON POST with 36 mutations plus one baseline. The toolbar shows progress and dictionary controls collapse on start. Select a result and drag the divider upward to enlarge the request and response. Status differences illustrate result inspection, not a vulnerability finding.
 
-![Actual local POST Fuzz progress](./assets/screenshots/v1.0.8/fuzz-progress.png)
+![Actual local POST Fuzz progress](https://raw.githubusercontent.com/asaotomo/Hx0-HawkEye/v1.0.8/assets/screenshots/v1.0.8/fuzz-progress.png)
 
 <details><summary>Inspect the actual POST packets and enlarged reading area</summary>
 
-![Request and response after dragging the divider upward](./assets/screenshots/v1.0.8/fuzz-packets.png)
+![Request and response after dragging the divider upward](https://raw.githubusercontent.com/asaotomo/Hx0-HawkEye/v1.0.8/assets/screenshots/v1.0.8/fuzz-packets.png)
 
 </details>
 
@@ -60,27 +60,27 @@ These screenshots show the **running, obfuscated 1.0.8 extension** in an isolate
 
 **Input:** two fictional usernames × three demo passwords. **Action:** choose Cartesian combinations against an owned local login fixture, capped at six. **Result:** six cases plus one baseline. The fixed demo combination returns 200; the others return 401. Inspect the actual substituted values and response body for each row.
 
-![Two-point 2×3 combinations with synthetic local login results](./assets/screenshots/v1.0.8/fuzz-two-point-example.png)
+![Two-point 2×3 combinations with synthetic local login results](https://raw.githubusercontent.com/asaotomo/Hx0-HawkEye/v1.0.8/assets/screenshots/v1.0.8/fuzz-two-point-example.png)
 
 #### Scenario 3: ask Agent to preview by dictionary ID
 
 **Input:** “Find path dictionaries and preview three local Fuzz cases by dictionary ID without sending requests.” **Action:** Agent calls `hawkeye_fuzz_dictionary`, then `hawkeye_fuzz_run` with `dry_run`. **Result:** three planned entries from `sensitive_dirs`, with no requests dispatched to the target. MCP clients can use the same tools; execution needs an authorized target and a bounded case count.
 
-![Agent querying the real dictionary tool and previewing Fuzz](./assets/screenshots/v1.0.8/agent-fuzz-dictionary-preview.png)
+![Agent querying the real dictionary tool and previewing Fuzz](https://raw.githubusercontent.com/asaotomo/Hx0-HawkEye/v1.0.8/assets/screenshots/v1.0.8/agent-fuzz-dictionary-preview.png)
 
 #### Scenario 4: turn multiple items into an interactive card
 
 **Input:** “Summarize the 1.0.8 changes in an interactive card and label the data as a local demonstration.” **Result:** the real Agent UI renders the demo reply as an expandable comparison card. Turning Generative UI off preserves readable text and details. Actual replies depend on the configured model.
 
-![Generative UI comparison card in Agent](./assets/screenshots/v1.0.8/agent-generative-ui.png)
+![Generative UI comparison card in Agent](https://raw.githubusercontent.com/asaotomo/Hx0-HawkEye/v1.0.8/assets/screenshots/v1.0.8/agent-generative-ui.png)
 
 <details><summary>Scenario 5: voice controls and the webpage task bubble</summary>
 
 **Action:** configure dictation, tab muting during recording and reply playback in the DeepSeek companion settings; start a voice task from the floating ball. **Result:** read or play the completed reply in the bubble, or open the same Agent conversation. The image shows the real completed-task bubble with a demo reply; speech recognition and generation require your configured service.
 
-![Voice input and reply playback settings](./assets/screenshots/v1.0.8/model-voice-settings.png)
+![Voice input and reply playback settings](https://raw.githubusercontent.com/asaotomo/Hx0-HawkEye/v1.0.8/assets/screenshots/v1.0.8/model-voice-settings.png)
 
-![Real completed-task bubble on a webpage](./assets/screenshots/v1.0.8/task-bubble.png)
+![Real completed-task bubble on a webpage](https://raw.githubusercontent.com/asaotomo/Hx0-HawkEye/v1.0.8/assets/screenshots/v1.0.8/task-bubble.png)
 
 </details>
 
@@ -572,7 +572,7 @@ Compared across shape, session, workflow, and specialties: **Hx0 HawkEye**, **Bu
 
 [SHA-256 checksums](./SHA256SUMS) · [Official repository](https://github.com/asaotomo/Hx0-HawkEye) · [Product website](https://www.hx0.store/products/hawkeye)
 
-[Download readable MCP Server 1.0.15](./hawkeye-mcp-server.mjs) (also bundled in each ZIP; optional Node.js component).
+Readable, unobfuscated MCP Server 1.0.15 is included in each ZIP under `mcp-server/`; the extension popup can also save it with **Download MCP Server**.
 
 Download exactly one official package for your browser from [GitHub Releases](https://github.com/asaotomo/Hx0-HawkEye/releases):
 
