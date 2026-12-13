@@ -1,12 +1,14 @@
 # Release archive: 1.0.1–1.0.6
 
-[Back to 1.0.7](./README_EN.md)
+[Back to the current release](./README_EN.md)
 
-> Features and updates from v1.0.1–v1.0.6, with screenshots of the UI at the time. See the [v1.0.7 main page](./README_EN.md) for current controls, installation and edition boundaries.
+> Features and updates from v1.0.1–v1.0.6, with screenshots of the UI at the time. See the [current main page](./README_EN.md) for current controls, installation and edition boundaries.
+
+For 1.0.7 and 1.0.8, see the [current release history](./README_EN.md#history). The [1.0.8 highlights](./README_EN.md#whats-new) and [edition comparison](./README_EN.md#editions) describe the current release; this archive retains the historical 1.0.1–1.0.6 entries.
 
 ## 13. 1.0.1 Changelog
 
-> These entries describe each release at the time. Follow the [v1.0.7 main page](./README_EN.md) for current instructions.
+> These entries describe each release at the time. Follow the [current main page](./README_EN.md) for current instructions.
 
 This `1.0.1` update primarily focuses on the enhancement of two professional edition capabilities:
 

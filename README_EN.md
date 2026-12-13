@@ -212,6 +212,10 @@ Core flow: **Capture** (optional **WebSocket**) → **Filter** → **Detail** �
 
 | Module | Description |
 | --- | --- |
+| **Voice chats and task bubbles (1.0.8)** | Hold the webpage floating button to start a voice task. Keep a conversation per tab, follow progress, answer questions, review pending approvals, play replies, or open the same Agent conversation. |
+| **Generative UI and model settings (1.0.8)** | Agent can present comparisons, lists and metrics as interactive cards. Disabling cards preserves text and details. Configure your own model and voice services, with capability preferences per model. |
+| **Fuzz dictionaries and packet reading (1.0.8)** | 24 builtin dictionaries, number ranges, external imports and reusable saved dictionaries; same-origin in-page POST, progress, automatic dictionary collapse and a draggable packet reader. |
+| **Agent / MCP dictionary tools (1.0.8)** | Query `hawkeye_fuzz_dictionary`, then preview, execute and continue bounded batches by dictionary ID or number range. The full MCP set has 55 tools and supports read-only observation. |
 | **Capture** | Combines page `fetch` / XHR with browser request events; filters by **host/IP wildcard, resource type, or suffix**, and shows WebSocket handshakes plus `OUT`/`IN` frames. Request and original response bodies depend on browser availability and size limits. Chrome can try passive listening; Firefox has no matching switch. |
 | **History** | History saved locally with type, host, method, status, sensitive-hit, and search filters. Scope: **current domain / current tab / all records**; the toolbar badge follows captured traffic for the active site. |
 | **Intercept** | Queues matching HTTP requests and outbound/inbound WebSocket frames; the sidebar refreshes automatically and supports edit, forward, drop, and bulk actions. Capture and intercept share target rules. |
@@ -229,13 +233,13 @@ Core flow: **Capture** (optional **WebSocket**) → **Filter** → **Detail** �
 | **Independent codec workbench (1.0.7)** | 147 operation entries, recipes of up to 16 steps, parameters, live processing and recipe import / export; each basic or advanced operation checks its edition entitlement. |
 | **Smart decoding and data comparison (1.0.7)** | Multi-layer candidates and paths, locally verified AI suggestions, text / JSON comparison and original-byte file recovery; IP, QR and barcode tools are also available. |
 | **Four official page assistants (1.0.7)** | Page intelligence, smart decoding, penetration analysis and phishing mail review, with manual injection, match rules and script shortcuts. |
-| **Feature tour and update notices (1.0.7)** | A feature tour introduces the main entry points; daily official update checks for your browser when online. |
+| **Feature tour and update notices (updated in 1.0.8)** | Ten bilingual cards introduce the current release. Daily online checks also show the footer update dot for older builds of the same 1.0.8 version. |
 
 
 **Chrome and Firefox** differ in sidebar hosting, response-body capture, and intercept prompts. Chrome passive listening works only when the browser exposes a body; Firefox has no equivalent switch. See the in-extension manual for limits.
 
 
-### 1.0.7 illustrated walkthroughs: extend your existing workflow
+### Codec and core workflow walkthroughs (introduced in 1.0.7, retained in 1.0.8)
 
 ### 3.1 Dedicated codec workbench
 
@@ -480,6 +484,8 @@ Hx0 HawkEye currently uses a three-state model: **Community**, **Pro**, and a **
 
 ### Feature Comparison Table
 
+Version labels indicate when a feature was introduced or last substantially updated. The codec and page-assistant features introduced in 1.0.7 remain available in 1.0.8.
+
 | Feature                                                                                                           | Community Edition | Professional Edition | Description                                                                                                                                                                                                                                                                                                            |
 | ----------------------------------------------------------------------------------------------------------------- | ----------------- | -------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Packet Capture Toggle, Target Domain / IP, Capture Type / Suffix Filters                                          | ✅                 | ✅                    | The Community Edition is sufficient for basic traffic capture and noise reduction                                                                                                                                                                                                                                      |
@@ -506,13 +512,19 @@ Hx0 HawkEye currently uses a three-state model: **Community**, **Pro**, and a **
 | Hidden Link & Static Threat Detection, Report Export, High-Reputation Top-Level Domains                           | ❌                 | ✅                    | Rule scanning, reporting, and advanced noise-reduction capabilities                                                                                                                                                                                                                                                    |
 | **Full Deep Search, Sensitive Matching, Custom Regex / Keyword Libraries (Community since v1.0.6)**              | ✅                 | ✅                    | Moved to Community compared with v1.0.5; includes full request/response search, built-in rules, custom regex, keyword libraries, and batch import/export                                                                                                                                                                |
 | Batch Export, Batch Delete, Batch Replay, Batch AI Analysis, Batch Hidden-Link Detection                          | ❌                 | ✅                    | Unified batch-processing workflow exclusive to the Professional Edition                                                                                                                                                                                                                                                |
+| **Voice chats, webpage task bubbles and reply playback (1.0.8)** | ❌ | ✅ | Active trial or PRO; reuses the tab's Agent conversation; configure your own speech services |
+| **Agent Generative UI and model capabilities (1.0.8)** | ❌ | ✅ | Interactive cards can be disabled; third-party service credits are not included |
+| **Fuzz dictionaries, number generation and saved reuse (1.0.8)** | ❌ | ✅ | 24 builtin dictionaries, imports and saved custom lists; same-origin in-page POST, progress and packet reading |
+| **Agent / MCP dictionary preview and batch continuation (1.0.8)** | ❌ | ✅ | Full MCP set: 55 tools; optional read-only observation; Fuzz execution retains tool permissions and request caps |
 | **Independent recipes and text / JSON comparison (1.0.7)** | ✅ | ✅ | Up to 16 steps; Community can combine basic operations, while advanced operations still require PRO |
 | **Unix time and RMB uppercase tools (1.0.7)** | ✅ | ✅ | Local daily utilities in the codec workbench |
 | **Smart decoding, IP / QR / barcodes and advanced data tools (1.0.7)** | ❌ | ✅ | Decode paths and AI suggestions are verified locally; configure your own model service |
 | **Four official page assistants (1.0.7)** | ❌ | ✅ | Use the script workbench; page and mailbox support depends on match rules |
-| **Feature tour and official update notices (1.0.7)** | ✅ | ✅ | Dismiss the tour in one click; package updates are indicated, never installed automatically |
+| **Feature tour and official update notices (updated in 1.0.8)** | ✅ | ✅ | Dismiss the tour in one click; package updates are indicated, never installed automatically |
 
 147 is the total operation-entry count, not the number unlocked in Community. Every recipe step checks the corresponding entitlement. PRO does not include third-party model-service fees.
+
+> `1.0.8`: voice chats, webpage task bubbles, reply playback, Agent Generative UI and model capabilities; 24 Fuzz dictionaries, number generation, saved custom lists, in-page POST, progress and packet reading; Agent / MCP preview and batch continuation by dictionary ID, with 55 tools in the full MCP set. The current tour and update dot also identify newer builds of the same version.
 
 > `1.0.7`: independent codec workbench, 16-step recipes, smart decoding, text / JSON comparison, binary recovery, QR / barcodes and IP utilities; refined page assistants, three-point Fuzz, Agent / MCP integration, feature introductions and update notices.
 
@@ -978,6 +990,8 @@ Smart Proxy Router, Full Deep Search, and Sensitive Information Matching (built-
 ## 19. Release history
 
 ### 1.0.8 · 2026-12-12
+
+**2026-12-13 build update:** improves task-bubble questions, pending approvals and reopening task windows; refines smart routing, packet search, codec input and comparisons; fixes Firefox popup height and scrolling. Older 1.0.8 builds also show an update dot after the next successful online check.
 
 Voice chats and task bubbles, Generative UI, model support, smart routing, Fuzz dictionaries and packet reading, and Agent / MCP dictionary tools ship together in 1.0.8. See [highlights](#whats-new) and [real scenarios](#real-ui). Extension-owned JavaScript is obfuscated; MCP Server 1.0.15 remains readable.
 
