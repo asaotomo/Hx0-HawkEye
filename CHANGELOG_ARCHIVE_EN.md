@@ -1,10 +1,10 @@
-# Release archive: 1.0.1–1.0.6
+# Release archive: 1.0.1–1.0.7
 
 [Back to the current release](./README_EN.md)
 
-> Features and updates from v1.0.1–v1.0.6, with screenshots of the UI at the time. See the [current main page](./README_EN.md) for current controls, installation and edition boundaries.
+> Features and updates from v1.0.1–v1.0.7, with screenshots of the UI at the time. See the [current main page](./README_EN.md) for current controls, installation and edition boundaries.
 
-For 1.0.7 and 1.0.8, see the [current release history](./README_EN.md#history). The [1.0.8 highlights](./README_EN.md#whats-new) and [edition comparison](./README_EN.md#editions) describe the current release; this archive retains the historical 1.0.1–1.0.6 entries.
+This archive covers 1.0.1–1.0.7; [jump to 1.0.7](#v107). For the current 1.0.8 release, see the [highlights](./README_EN.md#whats-new), [release history](./README_EN.md#history) and [edition comparison](./README_EN.md#editions).
 
 ## 13. 1.0.1 Changelog
 
@@ -224,3 +224,49 @@ Smart Proxy Router, Full Deep Search, and Sensitive Information Matching (built-
 - Replay opens in Pretty by default; edits in Pretty or Raw are sent. WebSocket frames, batch replay, AI analysis, and dark-link results have clearer feedback.
 - Settings delete confirmations use in-extension dialogs. Firefox shortcut buttons match Chrome; English persona content updates when switching language, and dark-link settings remain scrollable in short popups and rule names wrap. Pending Agent approvals can be reopened from the waiting indicator, while backdrop and Escape no longer dismiss the approval dialog.
 - Local MCP Server 1.0.13 improves setup and connection diagnostics.
+
+---
+
+<a id="v107"></a>
+## 1.0.7 Changelog
+
+### Overview
+
+- **Independent codec workbench:** 147 operation entries and recipes of up to 16 steps, with one workspace for basic data processing and advanced parameterized operations.
+- **Smart decoding and practical data tools:** multi-layer paths, locally verified AI suggestions, Morse punctuation, text / JSON comparison, binary-file recovery, IP and QR / barcode tools.
+- **Four official page assistants:** shortcuts, AI results and analysis suggestions, with improved reading and controls; mail review supports local EML files.
+- **Agent / MCP and micro Fuzz:** AI scene suggestions, task-dependent page concurrency, Markdown-table rendering and three-point Fuzz; local MCP Server 1.0.15.
+- **Feature tour and update notices:** A feature tour introduces the main entry points, with daily online checks for official updates.
+- **Stability and diagnostics:** improved target URL matching, page interaction after upgrades and cancellation feedback; clearer search failures and fallback options.
+
+### Detailed release notes
+
+<a id="update-20261104"></a>
+### 2026.11/4 Update
+
+> This update builds on **v1.0.7** for Chrome and Firefox, with **MCP Server 1.0.15**.
+>
+> - **Page performance and smart routing**: fix refresh/request loops, bound response-body concurrency, size and waits, and avoid redundant proxy-rule updates. Improve rapid switching, concurrent saves and recovery after failures.
+> - **Model capability support**: refine GLM, Kimi, MiMo, MiniMax, Grok, GPT and DeepSeek parameter/capability handling, label sources and retain per-model manual preferences.
+> - **Task-aware web search**: browser engines, DeepSeek Search and Tencent Yuanbao Search. When enabled, search according to the request, freshness needs and evidence gaps. Fix missing news-summary bodies; disabling search takes effect immediately.
+> - **Agent / MCP background work**: use separate task tabs with the existing login session and minimize browsing interruptions. Keep advanced scripts, media controls and fullscreen available; borrow the foreground when necessary, restore when appropriate and report the effects.
+> - **More natural action demos**: enable only when requested. Mouse-only actions show no keyboard; typing highlights matching keys. The cursor follows the actual hit point. Chinese uses offline pinyin demonstrations, passwords stay masked and skipped long-text animation is disclosed.
+> - **MCP Server 1.0.15**: 54 tools in the full profile, including independent action-demo sessions. Improve background entry, foreground borrowing/restoration, evaluation timeouts and queue recovery. Add mouse buttons, double-clicks, inner scrolling and complex targeting, with loaded-build receipts.
+> - **Scene suggestions with fewer model calls**: show page-matched offline ideas first, then replace them with AI results. Reuse suggestions in the browser session; resizing, focus and layout changes do not trigger generation. Align the loading notice with the composer.
+> - **Codecs and interface polish**: improve decoding and selection detection. Dismiss the smart decoding assistant until page reload. Fix dark mode, untranslated English controls, immediate approval-policy changes, OS-specific notification help and button alignment.
+> - **Personas, Skills and user manuals**: update presets and bilingual help for current capabilities while preserving custom content. The 13-card tour now leads with search, background work, action demos and MCP.
+
+This release turns individual data operations into reusable workflows, and connects page signals to results you can verify.
+
+| Core update | What it helps you do | Where to start |
+| --- | --- | --- |
+| **Dedicated codec workbench** | Combine 147 operations into recipes of up to 16 steps, with feedback for each step | Codec → Codec & tools |
+| **Smart multilayer decoding and AI assistance** | Identify formats, inspect candidates and paths, verify AI proposals locally | Codec → Smart decoding |
+| **Text / JSON comparison and binary recovery** | Find meaningful response changes; recover original files from Hex / Base64 | Codec → Text / JSON comparison; Output → Save to file |
+| **QR / barcodes and IP network tools** | Generate and read codes offline; calculate IPv4 / IPv6 addresses and ranges precisely | Codec → corresponding tab |
+| **Four official page assistants** | Page intelligence, decoding, pentest analysis and phishing mail review alongside the page | Scripts → select assistant → Inject into current page |
+| **Agent and MCP integration** | AI scene suggestions, goal/plan modes and resumable work; 4 concurrent chats, @ references and shared workbench tools | [Agent workspace and attachments](./README_EN.md#agent-workspace); Basic settings → HawkEye Browser Automation MCP |
+| **Context, attachments and file delivery** | Per-model image settings, real bookmarks, image/code inputs, local scanning, live editing and report downloads | Agent → model menu / @ references / ＋ attachments |
+| **Queued Agent follow-ups** | Queue follow-ups or send them now, retry failed sends with messages and attachments retained; other chats keep running | Agent → waiting queue → Send now |
+| **Three-point micro Fuzz** | Configure multiple parameters and preview a bounded test before running it | Replay → mark injection points → micro Fuzz |
+| **Feature tour and update indicator** | Learn the main features after installation or updates; daily official update checks when reachable | Extension popup; red dot above the footer version |
