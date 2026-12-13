@@ -590,8 +590,8 @@ MCP Server 1.0.15 已附带在安装包的 `mcp-server/` 目录内，保持可�
 校验值（SHA-256）：
 
 ```text
-3d9350a1b1e397cca7cf22b30d17174b4c7ad8cf2456bee6e5af056ba32efdbe  Hx0-HawkEye-Chrome-V1.0.8-Official.Release.zip
-5d734b11ab1ea906ce2492053df9a3e5de7dfce5cd9c048052721ac29f7ddd73  Hx0-HawkEye-Firefox-V1.0.8-Official.Release.zip
+8521ec06ee168a8ca8e15a58d11f0a458edad86793ed894e24e722f5f0aa2e4e  Hx0-HawkEye-Chrome-V1.0.8-Official.Release.zip
+b0ba44e741423d49a77c525c6f4bee04cba0032cb2b35129b35ac6a9d64c8296  Hx0-HawkEye-Firefox-V1.0.8-Official.Release.zip
 ```
 
 本版提供 **Chrome 与 Firefox 两份 ZIP 安装包**。Chrome / Edge 解压后加载，普通 Firefox 使用临时安装；希望 Firefox 重启后仍保留扩展，可按下方 Developer Edition 教程操作。
@@ -991,4 +991,4 @@ Agent 模式仅对有效试用或专业版授权开放。它以用户当前真�
 
 详细操作见上方 [1.0.7 图文实操](#features) 与 [快速上手](#quick-start)。1.0.1–1.0.6 更新日志见本页，也可下载 [独立历史归档](./CHANGELOG_ARCHIVE.md)。
 
-<!-- HX0_BUILD_INFO {"schema":1,"builds":{"Chrome":{"version":"1.0.8","platform":"Chrome","buildId":"3e9956d4c13ce0b9328e533f64a650e9783f28aca6b4137d5c7ddbcf95216793","builtAt":"2026-12-12T00:34:31.299Z"},"Firefox":{"version":"1.0.8","platform":"Firefox","buildId":"8bc873bee77f77e7347d65c9b26c270f5d1fd9da4ebabdc8fcd370d59d9f0e9e","builtAt":"2026-12-12T00:34:31.299Z"}}} -->
+<!-- HX0_BUILD_INFO {"schema":1,"builds":{"Chrome":{"version":"1.0.8","platform":"Chrome","buildId":"5f3e80788fd8884b17ab4b541467e2f53cd01639da2aa6ee08f6f4c2b2a72cba","builtAt":"2026-12-13T07:58:54.097Z"},"Firefox":{"version":"1.0.8","platform":"Firefox","buildId":"f9cece1a91e7cacb96eb748f987bb3b33b4407f9d994bc53bb0893018c99efaa","builtAt":"2026-12-13T07:58:55.214Z"}}} -->

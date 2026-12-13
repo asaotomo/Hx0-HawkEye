@@ -600,8 +600,8 @@ Download exactly one official package for your browser from [GitHub Releases](ht
 Checksums (SHA-256):
 
 ```text
-3d9350a1b1e397cca7cf22b30d17174b4c7ad8cf2456bee6e5af056ba32efdbe  Hx0-HawkEye-Chrome-V1.0.8-Official.Release.zip
-5d734b11ab1ea906ce2492053df9a3e5de7dfce5cd9c048052721ac29f7ddd73  Hx0-HawkEye-Firefox-V1.0.8-Official.Release.zip
+8521ec06ee168a8ca8e15a58d11f0a458edad86793ed894e24e722f5f0aa2e4e  Hx0-HawkEye-Chrome-V1.0.8-Official.Release.zip
+b0ba44e741423d49a77c525c6f4bee04cba0032cb2b35129b35ac6a9d64c8296  Hx0-HawkEye-Firefox-V1.0.8-Official.Release.zip
 ```
 
 This release provides **two ZIP packages: Chrome and Firefox**. Extract and load the Chrome package in Chrome / Edge, or load the Firefox package temporarily. For a Firefox installation that survives restarts, follow the Developer Edition guide below.
@@ -992,4 +992,4 @@ Voice chats and task bubbles, Generative UI, model support, smart routing, Fuzz 
 
 See the illustrated [feature walkthroughs](#features) and [quick start](#quick-start). The 1.0.1–1.0.6 changelogs are on this page; a [separate history archive](./CHANGELOG_ARCHIVE_EN.md) is also available.
 
-<!-- HX0_BUILD_INFO {"schema":1,"builds":{"Chrome":{"version":"1.0.8","platform":"Chrome","buildId":"3e9956d4c13ce0b9328e533f64a650e9783f28aca6b4137d5c7ddbcf95216793","builtAt":"2026-12-12T00:34:31.299Z"},"Firefox":{"version":"1.0.8","platform":"Firefox","buildId":"8bc873bee77f77e7347d65c9b26c270f5d1fd9da4ebabdc8fcd370d59d9f0e9e","builtAt":"2026-12-12T00:34:31.299Z"}}} -->
+<!-- HX0_BUILD_INFO {"schema":1,"builds":{"Chrome":{"version":"1.0.8","platform":"Chrome","buildId":"5f3e80788fd8884b17ab4b541467e2f53cd01639da2aa6ee08f6f4c2b2a72cba","builtAt":"2026-12-13T07:58:54.097Z"},"Firefox":{"version":"1.0.8","platform":"Firefox","buildId":"f9cece1a91e7cacb96eb748f987bb3b33b4407f9d994bc53bb0893018c99efaa","builtAt":"2026-12-13T07:58:55.214Z"}}} -->
